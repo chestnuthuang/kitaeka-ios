@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "summary": "示範課表：上下半身交替，每個訓練日都有主項有氧。",
+  "days": [
+    {
+      "weekday": 1,
+      "dayType": "training",
+      "title": "上半身訓練",
+      "items": [
+        {
+          "exerciseID": "treadmill_walk",
+          "role": "warmup",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 300,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        },
+        {
+          "exerciseID": "chest_press",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "lat_pulldown",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "seated_row_machine",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "rowing",
+          "role": "main",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 600,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "moderate",
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "stationary_bike",
+          "role": "cooldown",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 240,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        }
+      ]
+    },
+    {
+      "weekday": 2,
+      "dayType": "training",
+      "title": "下半身訓練",
+      "items": [
+        {
+          "exerciseID": "stationary_bike",
+          "role": "warmup",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 300,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        },
+        {
+          "exerciseID": "leg_press",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "bodyweight_squat",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "elliptical",
+          "role": "main",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 600,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "moderate",
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "treadmill_walk",
+          "role": "cooldown",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 240,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        }
+      ]
+    },
+    {
+      "weekday": 3,
+      "dayType": "rest",
+      "title": "休息",
+      "items": []
+    },
+    {
+      "weekday": 4,
+      "dayType": "training",
+      "title": "上半身訓練",
+      "items": [
+        {
+          "exerciseID": "treadmill_walk",
+          "role": "warmup",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 300,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        },
+        {
+          "exerciseID": "chest_press",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "lat_pulldown",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "seated_row_machine",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "rowing",
+          "role": "main",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 600,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "moderate",
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "stationary_bike",
+          "role": "cooldown",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 240,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        }
+      ]
+    },
+    {
+      "weekday": 5,
+      "dayType": "rest",
+      "title": "休息",
+      "items": []
+    },
+    {
+      "weekday": 6,
+      "dayType": "training",
+      "title": "下半身訓練",
+      "items": [
+        {
+          "exerciseID": "stationary_bike",
+          "role": "warmup",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 300,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        },
+        {
+          "exerciseID": "leg_press",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "bodyweight_squat",
+          "role": "main",
+          "trackingMode": "reps",
+          "sets": 2,
+          "reps": 12,
+          "durationSeconds": null,
+          "restSeconds": 60,
+          "estimatedRepSeconds": 4,
+          "suggestedWeightKg": null,
+          "intensity": null,
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "elliptical",
+          "role": "main",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 600,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "moderate",
+          "transitionSeconds": 30
+        },
+        {
+          "exerciseID": "treadmill_walk",
+          "role": "cooldown",
+          "trackingMode": "time",
+          "sets": 1,
+          "reps": null,
+          "durationSeconds": 240,
+          "restSeconds": 0,
+          "estimatedRepSeconds": null,
+          "suggestedWeightKg": null,
+          "intensity": "light",
+          "transitionSeconds": 0
+        }
+      ]
+    },
+    {
+      "weekday": 7,
+      "dayType": "rest",
+      "title": "休息",
+      "items": []
+    }
+  ]
+}

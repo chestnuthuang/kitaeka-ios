@@ -1,0 +1,101 @@
+{
+  "seedVersion": 2,
+  "items": [
+    {
+      "id": "treadmill",
+      "nameZh": "跑步機",
+      "nameEn": "Treadmill",
+      "category": "cardio_machine"
+    },
+    {
+      "id": "stationary_bike",
+      "nameZh": "飛輪／健身車",
+      "nameEn": "Stationary Bike",
+      "category": "cardio_machine"
+    },
+    {
+      "id": "elliptical",
+      "nameZh": "橢圓機",
+      "nameEn": "Elliptical",
+      "category": "cardio_machine"
+    },
+    {
+      "id": "rowing_machine",
+      "nameZh": "划船機",
+      "nameEn": "Rowing Machine",
+      "category": "cardio_machine"
+    },
+    {
+      "id": "leg_press_machine",
+      "nameZh": "腿推機",
+      "nameEn": "Leg Press Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "leg_extension_machine",
+      "nameZh": "腿伸展機",
+      "nameEn": "Leg Extension Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "leg_curl_machine",
+      "nameZh": "腿彎舉機",
+      "nameEn": "Leg Curl Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "chest_press_machine",
+      "nameZh": "胸推機",
+      "nameEn": "Chest Press Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "shoulder_press_machine",
+      "nameZh": "肩推機",
+      "nameEn": "Shoulder Press Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "lat_pulldown_machine",
+      "nameZh": "滑輪下拉機",
+      "nameEn": "Lat Pulldown Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "seated_row_machine",
+      "nameZh": "坐姿划船機",
+      "nameEn": "Seated Row Machine",
+      "category": "strength_machine"
+    },
+    {
+      "id": "cable_machine",
+      "nameZh": "滑輪機",
+      "nameEn": "Cable Machine",
+      "category": "cable"
+    },
+    {
+      "id": "dumbbell",
+      "nameZh": "啞鈴",
+      "nameEn": "Dumbbells",
+      "category": "free_weight"
+    },
+    {
+      "id": "bench",
+      "nameZh": "訓練椅",
+      "nameEn": "Bench",
+      "category": "accessory"
+    },
+    {
+      "id": "resistance_band",
+      "nameZh": "彈力帶",
+      "nameEn": "Resistance Band",
+      "category": "accessory"
+    },
+    {
+      "id": "bodyweight",
+      "nameZh": "徒手",
+      "nameEn": "Bodyweight",
+      "category": "bodyweight"
+    }
+  ]
+}

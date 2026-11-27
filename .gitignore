@@ -1,0 +1,9 @@
+.DS_Store
+xcuserdata/
+DerivedData/
+*-backup-*.json
+
+# 規格原始壓縮檔（內容已展開為 SPEC.md 與 docs/）
+Kitaeka_spec_v0.13.zip
+build/
+*.xcuserstate

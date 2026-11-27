@@ -1,0 +1,733 @@
+{
+  "seedVersion": 2,
+  "items": [
+    {
+      "id": "treadmill_walk",
+      "nameZh": "跑步機快走",
+      "nameEn": "Treadmill Walk",
+      "category": "cardio",
+      "equipmentIDs": [
+        "treadmill"
+      ],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPattern": "locomotion",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "main",
+        "cooldown"
+      ],
+      "restrictionTags": [],
+      "tagsReviewed": false,
+      "instructions": [
+        "站上跑步機兩側踏板，夾好安全夾再啟動。",
+        "從慢速開始，逐步調到目標速度。",
+        "自然擺臂，不要一直抓著扶手。",
+        "結束前先降速走一兩分鐘再停止。"
+      ],
+      "cautions": [
+        "頭暈或胸悶時立即按停止鍵。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": null,
+      "metSourceCode": null,
+      "metByIntensity": {
+        "light": {
+          "value": 3.0,
+          "sourceCode": "17349"
+        },
+        "moderate": {
+          "value": 3.8,
+          "sourceCode": "17355"
+        },
+        "vigorous": {
+          "value": 4.8,
+          "sourceCode": "17358"
+        }
+      },
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "treadmill_run",
+      "nameZh": "跑步機跑步",
+      "nameEn": "Treadmill Run",
+      "category": "cardio",
+      "equipmentIDs": [
+        "treadmill"
+      ],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPattern": "locomotion",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "impact"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "夾好安全夾，先快走暖身。",
+        "逐步加速到可維持的跑速。",
+        "步幅放小、腳步輕落在身體下方。",
+        "結束前降速快走再停止。"
+      ],
+      "cautions": [
+        "膝蓋或腳踝疼痛時停止。",
+        "有衝擊，不適合排除衝擊的日子。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": null,
+      "metSourceCode": null,
+      "metByIntensity": {
+        "light": null,
+        "moderate": null,
+        "vigorous": null
+      },
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "stationary_bike",
+      "nameZh": "固定式腳踏車",
+      "nameEn": "Stationary Bike",
+      "category": "cardio",
+      "equipmentIDs": [
+        "stationary_bike"
+      ],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPattern": "locomotion",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "main",
+        "cooldown"
+      ],
+      "restrictionTags": [],
+      "tagsReviewed": false,
+      "instructions": [
+        "調整座墊高度：踩到最低點時膝蓋微彎。",
+        "從低阻力開始踩。",
+        "依目標強度調整阻力或轉速。",
+        "結束前降低阻力慢踩一兩分鐘。"
+      ],
+      "cautions": [
+        "座墊過低會增加膝蓋負擔。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": null,
+      "metSourceCode": null,
+      "metByIntensity": {
+        "light": {
+          "value": 4.0,
+          "sourceCode": "01214"
+        },
+        "moderate": {
+          "value": 5.0,
+          "sourceCode": "01216"
+        },
+        "vigorous": {
+          "value": 6.8,
+          "sourceCode": "01224"
+        }
+      },
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "elliptical",
+      "nameZh": "橢圓機",
+      "nameEn": "Elliptical",
+      "category": "cardio",
+      "equipmentIDs": [
+        "elliptical"
+      ],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPattern": "locomotion",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "main",
+        "cooldown"
+      ],
+      "restrictionTags": [],
+      "tagsReviewed": false,
+      "instructions": [
+        "雙腳踩穩踏板，雙手握把手。",
+        "從低阻力開始，推拉把手帶動踏板。",
+        "保持上身直立，依目標強度調整阻力。"
+      ],
+      "cautions": [
+        "不要整個身體靠在把手上。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": null,
+      "metSourceCode": null,
+      "metByIntensity": {
+        "light": null,
+        "moderate": {
+          "value": 5.0,
+          "sourceCode": "02048"
+        },
+        "vigorous": {
+          "value": 9.0,
+          "sourceCode": "02049"
+        }
+      },
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "rowing",
+      "nameZh": "划船機",
+      "nameEn": "Rowing Machine",
+      "category": "cardio",
+      "equipmentIDs": [
+        "rowing_machine"
+      ],
+      "primaryMuscles": [],
+      "secondaryMuscles": [
+        "quadriceps",
+        "upper_back"
+      ],
+      "movementPattern": "locomotion",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "坐好並綁緊腳帶，雙手握把手。",
+        "先用腿蹬，再後仰身體，最後把把手拉到胸口下方。",
+        "回程順序相反：手先伸、身體前傾、最後彎膝。"
+      ],
+      "cautions": [
+        "背部保持挺直，不要拱背拉。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": null,
+      "metSourceCode": null,
+      "metByIntensity": {
+        "light": null,
+        "moderate": {
+          "value": 5.0,
+          "sourceCode": "02071"
+        },
+        "vigorous": {
+          "value": 7.3,
+          "sourceCode": "02070"
+        }
+      },
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "jog_in_place",
+      "nameZh": "原地慢跑",
+      "nameEn": "Jog in Place",
+      "category": "cardio",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
+      "movementPattern": "locomotion",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "main"
+      ],
+      "restrictionTags": [
+        "impact"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "站立後雙腳輪流小跳步。",
+        "自然擺臂，腳步輕落。",
+        "依強度調整步頻。"
+      ],
+      "cautions": [
+        "地面要防滑。",
+        "有衝擊，不適合排除衝擊的日子。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": null,
+      "metSourceCode": null,
+      "metByIntensity": {
+        "light": null,
+        "moderate": {
+          "value": 4.8,
+          "sourceCode": "12025"
+        },
+        "vigorous": null
+      },
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "lat_pulldown",
+      "nameZh": "滑輪下拉",
+      "nameEn": "Lat Pulldown",
+      "category": "strength",
+      "equipmentIDs": [
+        "lat_pulldown_machine"
+      ],
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "movementPattern": "vertical_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required",
+        "overhead"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "調整大腿護墊，坐好後雙手略寬於肩握住橫桿。",
+        "挺胸，把橫桿往下拉到上胸附近。",
+        "有控制地讓橫桿回到上方，手臂伸直。"
+      ],
+      "cautions": [
+        "不要把橫桿拉到頸後。",
+        "身體不要大幅後仰借力。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "band_lat_pulldown",
+      "nameZh": "彈力帶下拉",
+      "nameEn": "Band Lat Pulldown",
+      "category": "strength",
+      "equipmentIDs": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "movementPattern": "vertical_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required",
+        "overhead"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "把彈力帶固定在高處（門框錨點等）。",
+        "坐姿或跪姿，雙手握住彈力帶兩端舉高。",
+        "手肘往下往後拉到身體兩側，再慢慢放回。"
+      ],
+      "cautions": [
+        "使用前檢查彈力帶有無破損，錨點是否穩固。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "chest_press",
+      "nameZh": "胸推",
+      "nameEn": "Chest Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "chest_press_machine"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movementPattern": "horizontal_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "調整座椅，讓握把與胸口中段同高。",
+        "背貼靠墊，往前推到手臂接近伸直。",
+        "有控制地回到起始位置。"
+      ],
+      "cautions": [
+        "手肘不要完全鎖死。",
+        "推的時候肩膀不要聳起。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "dumbbell_bench_press",
+      "nameZh": "啞鈴臥推",
+      "nameEn": "Dumbbell Bench Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movementPattern": "horizontal_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load",
+        "prone_or_supine",
+        "balance_required"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "坐在訓練椅上把啞鈴放在大腿，躺下時順勢帶到胸口兩側。",
+        "往上推到手臂接近伸直。",
+        "慢慢下放到胸口兩側。"
+      ],
+      "cautions": [
+        "重量以能控制為準，不要讓啞鈴在頭上方晃動。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "push_up",
+      "nameZh": "伏地挺身",
+      "nameEn": "Push-up",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "triceps",
+        "shoulders",
+        "abs"
+      ],
+      "movementPattern": "horizontal_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "wrist_load",
+        "floor_required",
+        "prone_or_supine",
+        "shoulder_load"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "雙手略寬於肩撐地，身體從頭到腳成一直線。",
+        "彎曲手肘把胸口降低接近地面。",
+        "推回起始位置。",
+        "太吃力時可改為膝蓋著地。"
+      ],
+      "cautions": [
+        "腰不要下塌。",
+        "手腕不適時停止。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "leg_press",
+      "nameZh": "腿推",
+      "nameEn": "Leg Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "leg_press_machine"
+      ],
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "squat",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "坐好，雙腳與肩同寬踩在踏板中間。",
+        "打開安全卡榫，彎膝讓踏板慢慢靠近。",
+        "蹬回到膝蓋接近伸直。",
+        "結束時記得關回安全卡榫。"
+      ],
+      "cautions": [
+        "膝蓋不要完全鎖死。",
+        "下放時下背不要離開靠墊。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "bodyweight_squat",
+      "nameZh": "徒手深蹲",
+      "nameEn": "Bodyweight Squat",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "squat",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load",
+        "deep_knee_flexion"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "雙腳與肩同寬站立，腳尖微朝外。",
+        "臀部往後往下坐，膝蓋朝腳尖方向。",
+        "蹲到能維持背部挺直的深度後站起。"
+      ],
+      "cautions": [
+        "膝蓋不要往內夾。",
+        "膝蓋疼痛時減少深度或停止。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "seated_row_machine",
+      "nameZh": "坐姿划船",
+      "nameEn": "Seated Row",
+      "category": "strength",
+      "equipmentIDs": [
+        "seated_row_machine"
+      ],
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "movementPattern": "horizontal_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "調整胸墊，坐好握住握把。",
+        "挺胸，手肘往後拉，肩胛骨往中間夾。",
+        "有控制地讓手臂回到伸直。"
+      ],
+      "cautions": [
+        "身體不要前後晃動借力。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "dumbbell_row",
+      "nameZh": "單臂啞鈴划船",
+      "nameEn": "One-arm Dumbbell Row",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "movementPattern": "horizontal_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "同側手與膝撐在訓練椅上，另一手握啞鈴自然下垂。",
+        "背部打平，手肘往後上方拉到腰側。",
+        "慢慢放下，做完一側換邊。"
+      ],
+      "cautions": [
+        "不要拱背或旋轉身體借力。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    }
+  ]
+}
