@@ -151,7 +151,7 @@ struct ProgressScreen: View {
                 .monospacedDigit()
                 .foregroundStyle(Palette.text)
             Text(title).textRole(.body).foregroundStyle(Palette.text)
-            Text(Self.statusText(session.status))
+            Text(([Self.statusText(session.status)] + [session.feedback?.title].compactMap { $0 }).joined(separator: "・"))
                 .textRole(.caption)
                 .foregroundStyle(Palette.textSecondary)
             Spacer()

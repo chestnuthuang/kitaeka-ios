@@ -33,6 +33,8 @@ struct MetricCard: View {
 struct ExerciseRow: View {
     enum Mark {
         case none, partial, done, skipped
+        /// Taken out when today was shortened.
+        case removed
     }
 
     let title: String
@@ -44,14 +46,14 @@ struct ExerciseRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: symbol)
-                .foregroundStyle([.none, .skipped].contains(mark) ? Palette.textSecondary : Palette.primary)
+                .foregroundStyle([.none, .skipped, .removed].contains(mark) ? Palette.textSecondary : Palette.primary)
                 .frame(width: 22)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .textRole(.body)
-                    .foregroundStyle(mark == .skipped ? Palette.textSecondary : Palette.text)
-                    .strikethrough(mark == .skipped)
+                    .foregroundStyle([.skipped, .removed].contains(mark) ? Palette.textSecondary : Palette.text)
+                    .strikethrough([.skipped, .removed].contains(mark))
                 if let note {
                     Text(note)
                         .textRole(.caption)
@@ -59,7 +61,7 @@ struct ExerciseRow: View {
                 }
             }
             Spacer(minLength: 8)
-            Text(mark == .skipped ? "略過" : detail)
+            Text(mark == .skipped ? "略過" : mark == .removed ? "已移除" : detail)
                 .textRole(.secondary)
                 .foregroundStyle(Palette.textSecondary)
         }
@@ -74,7 +76,7 @@ struct ExerciseRow: View {
         case .none: "circle"
         case .partial: "circle.lefthalf.filled"
         case .done: "checkmark.circle.fill"
-        case .skipped: "minus.circle"
+        case .skipped, .removed: "minus.circle"
         }
     }
 
@@ -84,6 +86,7 @@ struct ExerciseRow: View {
         case .partial: "部分完成"
         case .done: "已完成"
         case .skipped: "已略過"
+        case .removed: "今天縮短時移除"
         }
     }
 }

@@ -20,6 +20,7 @@ struct TodayScreen: View {
     @State private var errorMessage: String?
     @State private var choosingLocation = false
     @State private var generating = false
+    @State private var shorteningDay: WorkoutDay?
     /// Mirrors `TodayLocationStore`, which SwiftUI does not observe.
     @State private var chosenLocation: TrainingLocation?
     @State private var pendingStart: PendingStart?
@@ -60,6 +61,9 @@ struct TodayScreen: View {
         .sheet(item: $recordSession) { session in
             SessionRecordView(session: session)
                 .appAppearance()
+        }
+        .sheet(item: $shorteningDay) { day in
+            shortenSheet(day).appAppearance()
         }
         .sheet(isPresented: $generating) {
             PlanGenerationSheet(model: PlanGenerationModel(context: context) { [context] in
@@ -207,11 +211,12 @@ struct TodayScreen: View {
     }
 
     private func planCard(_ day: WorkoutDay) -> some View {
-        let items = items(for: day)
+        let items = items(for: day).filter { !$0.isRemoved }
         let logs = logs(for: day)
         let completeItems = items.filter { SessionProgress.progress(of: $0, logs: logs).isComplete }.count
         let lookup = exercisesByID
-        let seconds = WorkoutTimeEstimator.seconds(for: day.orderedItems) { lookup[$0]?.isPerSide ?? false }
+        // Today's own items, so a shortened day shows its shorter time.
+        let seconds = WorkoutTimeEstimator.seconds(for: items.filter { !$0.skipped }.map(\.planned)) { lookup[$0]?.isPerSide ?? false }
 
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
@@ -261,11 +266,48 @@ struct TodayScreen: View {
                     ExerciseRow(
                         title: item.rowTitle,
                         detail: item.rowDetail,
-                        mark: item.skipped ? .skipped : progress.isComplete ? .done : progress.logged > 0 ? .partial : .none,
+                        mark: item.isRemoved ? .removed : item.skipped ? .skipped : progress.isComplete ? .done : progress.logged > 0 ? .partial : .none,
                         note: item.isSwapped ? "替換自 \(exercisesByID[item.plannedExerciseID]?.nameZh ?? item.plannedExerciseID)" : nil
                     )
                     Divider().overlay(Palette.divider)
                 }
+            }
+            if ![.completed, .rest].contains(status(of: day)) {
+                Button("今天時間不足") { shorteningDay = day }
+                    .textRole(.body, weight: .semibold)
+                    .foregroundStyle(Palette.primary)
+                    .frame(minHeight: Metrics.minTapSize)
+            }
+        }
+    }
+
+    /// The minutes-left sheet with today's items, progress and limits (SPEC §8.8).
+    private func shortenSheet(_ day: WorkoutDay) -> some View {
+        let lookup = exercisesByID
+        let logs = logs(for: day)
+        let items = items(for: day)
+        let complete = Dictionary(uniqueKeysWithValues: items.map { ($0.plannedItemID, SessionProgress.progress(of: $0, logs: logs).complete) })
+        let policy = try? TrainingPolicy.loadBundled()
+        let experience = profiles.first?.experience ?? .beginner
+        return ShortenSheet(
+            items: items,
+            completeSets: complete,
+            cardioMode: plan(for: day)?.constraintsSnapshot?.cardioMode ?? .optional,
+            level: policy?.level(for: experience) ?? TrainingPolicy.fallbackLevel,
+            minCooldownMinutes: policy?.minCooldownMinutes ?? 3,
+            isPerSide: { lookup[$0]?.isPerSide ?? false },
+            isCardio: { lookup[$0]?.category == .cardio }
+        ) { shortened in
+            do {
+                let service = WorkoutSessionService(context: context)
+                if let session = session(for: day) {
+                    try service.applyShortened(session, items: shortened)
+                } else {
+                    try service.applyShortened(day, items: shortened)
+                }
+                errorMessage = nil
+            } catch {
+                errorMessage = "縮短失敗：\(error.localizedDescription)"
             }
         }
     }

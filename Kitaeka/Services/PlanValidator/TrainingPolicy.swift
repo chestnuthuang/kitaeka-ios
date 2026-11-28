@@ -39,6 +39,13 @@ struct TrainingPolicy: Codable, Hashable, Sendable {
         var durationSeconds: Int
     }
 
+    /// The beginner limits of SPEC §8.7, for when the policy file cannot be read.
+    static let fallbackLevel = Level(
+        maxTrainingDaysPerWeek: 4, setsPerExercise: Range(min: 1, max: 3), repsPerSet: Range(min: 8, max: 15),
+        restSeconds: Range(min: 30, max: 180), maxMainExercisesPerDay: 6, maxWeeklyDirectSetsPerPrimaryMuscle: 10,
+        cardioMainMinutes: Range(min: 10, max: 30), cardioMainIntensities: [.light, .moderate]
+    )
+
     /// Advanced uses the intermediate limits for now. Every level is checked to exist when loading.
     func level(for experience: Experience) -> Level {
         levels[levelKey(experience)]!

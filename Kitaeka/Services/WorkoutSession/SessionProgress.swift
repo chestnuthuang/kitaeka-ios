@@ -39,9 +39,10 @@ enum SessionProgress {
         return ItemProgress(complete: complete, logged: done.count, planned: item.sets, fraction: fraction)
     }
 
-    /// Skipped items still count as planned, so a day with a skipped item is never completed (SPEC §6).
+    /// Skipped items still count as planned, so a day with a skipped item is never completed (SPEC §6). Items
+    /// removed by shortening today are no longer planned.
     static func totals(_ items: [SessionItemSnapshot], logs: [SetLog]) -> (complete: Int, logged: Int, planned: Int) {
-        items.reduce(into: (0, 0, 0)) { total, item in
+        items.filter { !$0.isRemoved }.reduce(into: (0, 0, 0)) { total, item in
             let progress = progress(of: item, logs: logs)
             total.complete += progress.complete
             total.logged += progress.logged

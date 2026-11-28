@@ -22,8 +22,12 @@ struct SessionItemSnapshot: Codable, Hashable, Identifiable, Sendable {
     /// MET used for this item's calorie share; nil means the session cannot be estimated.
     var metValue: Double?
     var skipped: Bool
+    /// Taken out when today was shortened (SPEC §8.8); unlike skipped it is no longer part of today's target.
+    /// Optional so snapshots saved before it existed still decode.
+    var removed: Bool?
 
     var id: UUID { plannedItemID }
+    var isRemoved: Bool { removed ?? false }
     var isSwapped: Bool { plannedExerciseID != performedExerciseID }
 }
 

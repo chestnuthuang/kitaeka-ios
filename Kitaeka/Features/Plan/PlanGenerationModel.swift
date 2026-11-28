@@ -183,7 +183,7 @@ final class PlanGenerationModel {
             let request = TemplateRequest(
                 profile: profileSummary, constraints: snapshot, allowedExercises: allowed.map(ExerciseSummary.init),
                 policy: policy.level(for: experience), minWarmupMinutes: policy.minWarmupMinutes,
-                minCooldownMinutes: policy.minCooldownMinutes, recentFeedback: "（尚無回饋紀錄）", correction: nil
+                minCooldownMinutes: policy.minCooldownMinutes, recentFeedback: recentFeedback, correction: nil
             )
             let validation = PlanValidationContext(
                 exercises: Dictionary(uniqueKeysWithValues: allowed.map { ($0.id, $0) }),
@@ -196,6 +196,11 @@ final class PlanGenerationModel {
             alternatives = DemoPlan.alternatives(for: template, exercises: exercises, filter: ExerciseFilter(constraints: snapshot, requireReviewed: true))
             step = .preview
         }
+    }
+
+    private var recentFeedback: String {
+        let sessions = (try? context.fetch(FetchDescriptor<WorkoutSession>(sortBy: [SortDescriptor(\.startedAt, order: .reverse)]))) ?? []
+        return FeedbackSummary.text(sessions.filter { $0.endedAt != nil }.map(\.feedback))
     }
 
     // MARK: Activate

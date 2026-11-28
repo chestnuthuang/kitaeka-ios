@@ -23,6 +23,7 @@ struct WorkoutScreen: View {
     @State private var swapping = false
     @State private var choosingLocation = false
     @State private var missingEntries: [MissingEquipmentSheet.Entry]?
+    @State private var askingFeedback = false
 
     init(session: WorkoutSession) {
         self.session = session
@@ -33,7 +34,8 @@ struct WorkoutScreen: View {
         _index = State(initialValue: timerItem ?? 0)
     }
 
-    private var items: [SessionItemSnapshot] { session.itemsSnapshot }
+    /// Today's items, without those removed when today was shortened.
+    private var items: [SessionItemSnapshot] { session.itemsSnapshot.filter { !$0.isRemoved } }
     private var item: SessionItemSnapshot { items[index] }
     private var service: WorkoutSessionService { WorkoutSessionService(context: context) }
 
@@ -152,6 +154,14 @@ struct WorkoutScreen: View {
             Button("繼續訓練", role: .cancel) {}
         } message: {
             Text("已完成的組數會保留。今天之內還可以從「今日」繼續。")
+        }
+        .confirmationDialog("今天練起來感覺如何？", isPresented: $askingFeedback, titleVisibility: .visible) {
+            ForEach(Feedback.allCases, id: \.self) { feedback in
+                Button(feedback.title) { saveFeedback(feedback) }
+            }
+            Button("不填", role: .cancel) { dismiss() }
+        } message: {
+            Text("下次生成課表時會參考；單次回饋不會自動加重或改課表。")
         }
         .alert("確認訓練時長", isPresented: Binding(get: { idleEndChoice != nil }, set: { if !$0 { idleEndChoice = nil } })) {
             if let last = idleEndChoice {
@@ -555,11 +565,16 @@ struct WorkoutScreen: View {
         }
     }
 
+    private func saveFeedback(_ feedback: Feedback) {
+        perform { try service.setFeedback(session, feedback) }
+        dismiss()
+    }
+
     private func finish(at endedAt: Date) {
         let lookup = Dictionary(exercises.map { ($0.id, $0.isPerSide) }, uniquingKeysWith: { first, _ in first })
         perform {
             try service.finish(session, endedAt: endedAt) { lookup[$0] ?? false }
-            dismiss()
+            askingFeedback = true
         }
     }
 }

@@ -144,6 +144,32 @@ struct WorkoutSessionService {
         try context.save()
     }
 
+    /// Today's shortened items for a session already started (SPEC §8.8 step 6).
+    func applyShortened(_ session: WorkoutSession, items: [SessionItemSnapshot]) throws {
+        session.itemsSnapshot = items
+        try context.save()
+    }
+
+    /// Today's shortened items before starting: only today's day changes; the rest of the plan does not.
+    func applyShortened(_ day: WorkoutDay, items: [SessionItemSnapshot]) throws {
+        let byID = Dictionary(uniqueKeysWithValues: items.map { ($0.plannedItemID, $0) })
+        day.items = day.items.compactMap { planned in
+            guard let item = byID[planned.id] else { return planned }
+            if item.isRemoved { return nil }
+            var planned = planned
+            planned.sets = item.sets
+            planned.durationSeconds = item.durationSeconds
+            return planned
+        }
+        try context.save()
+    }
+
+    /// 太輕鬆／剛剛好／太吃力, used as input next time a plan is made (SPEC §8.11).
+    func setFeedback(_ session: WorkoutSession, _ feedback: Feedback?) throws {
+        session.feedback = feedback
+        try context.save()
+    }
+
     func setTimer(_ session: WorkoutSession, _ timer: TimerState?) throws {
         session.timerState = timer
         try context.save()

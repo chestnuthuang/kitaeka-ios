@@ -173,6 +173,7 @@ struct SessionRecordView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Query private var logs: [SetLog]
+    @Query private var exercises: [Exercise]
 
     init(session: WorkoutSession) {
         self.session = session
@@ -189,6 +190,9 @@ struct SessionRecordView: View {
                     LabeledContent("開始", value: session.startedAt.formatted(date: .omitted, time: .shortened))
                     LabeledContent("實際時間", value: session.endedAt == nil ? "進行中" : "\(session.activeSeconds / 60) 分鐘")
                     LabeledContent("估算熱量", value: session.estimatedKcal.map { "約 \(Int($0.rounded())) kcal" } ?? "無法估算")
+                    if let feedback = session.feedback {
+                        LabeledContent("感覺", value: feedback.title)
+                    }
                 } footer: {
                     if session.estimatedKcal == nil {
                         Text("缺少體重或動作的 MET 時不估算熱量。")
@@ -197,7 +201,14 @@ struct SessionRecordView: View {
                 ForEach(session.itemsSnapshot) { item in
                     Section(item.rowTitle) {
                         let itemLogs = logs.filter { $0.plannedItemID == item.plannedItemID }
-                        if itemLogs.isEmpty {
+                        if item.isSwapped {
+                            Text("替換自 \(exercises.first { $0.id == item.plannedExerciseID }?.nameZh ?? item.plannedExerciseID)").foregroundStyle(Palette.textSecondary)
+                        }
+                        if item.isRemoved {
+                            Text("今天時間不足時移除").foregroundStyle(Palette.textSecondary)
+                        } else if item.skipped {
+                            Text("略過").foregroundStyle(Palette.textSecondary)
+                        } else if itemLogs.isEmpty {
                             Text("未完成").foregroundStyle(Palette.textSecondary)
                         }
                         ForEach(itemLogs) { log in
