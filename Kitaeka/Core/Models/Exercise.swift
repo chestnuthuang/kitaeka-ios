@@ -140,6 +140,13 @@ final class Exercise {
     /// Refreshes bundled content from a newer seed while keeping what the user has set: review status, reviewed
     /// restriction tags, the video they checked and text they edited (SPEC §12: 升版時更新內建資料，不覆蓋使用者紀錄).
     func applySeedUpdate(_ record: ExerciseRecord) {
+        // An exercise the user never touched follows the seed's review state (SPEC §7: Alvin accepts the drafts).
+        if !userEdited, reviewStatus == .unverified {
+            reviewStatus = record.reviewStatus
+            reviewedAt = record.reviewedAt
+            tagsReviewed = record.tagsReviewed
+            restrictionTags = record.restrictionTags
+        }
         nameZh = record.nameZh
         nameEn = record.nameEn
         category = record.category

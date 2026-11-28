@@ -53,6 +53,16 @@ enum PlanFixtures {
         "lat_pulldown_machine", "seated_row_machine", "dumbbell", "bench", "resistance_band",
     ]
 
+    /// The seed as if nobody had reviewed it.
+    static var unreviewed: [ExerciseRecord] {
+        try! SeedImporter.loadBundled().exercises.items.map {
+            var record = $0
+            record.reviewStatus = .unverified
+            record.tagsReviewed = false
+            return record
+        }
+    }
+
     static func context(
         constraints: ConstraintsSnapshot = constraints,
         equipment: Set<String> = allEquipment,
@@ -160,7 +170,7 @@ struct PlanValidatorTests {
     }
 
     @Test func unreviewedExercisesBlockedInRealMode() throws {
-        let found = try errors(PlanFixtures.week, PlanFixtures.context(requireReviewed: true))
+        let found = try errors(PlanFixtures.week, PlanFixtures.context(requireReviewed: true, exercises: PlanFixtures.unreviewed))
         #expect(found.contains(.exerciseNotReviewed(1, "chest_press")))
         #expect(found.contains(.tagsNotReviewed(1, "chest_press")))
     }
@@ -179,7 +189,7 @@ struct PlanValidatorTests {
     @Test func excludedTagsNeedReviewedTags() throws {
         var constraints = PlanFixtures.constraints
         constraints.excludedTags = [.impact]
-        let found = try errors(PlanFixtures.week, PlanFixtures.context(constraints: constraints))
+        let found = try errors(PlanFixtures.week, PlanFixtures.context(constraints: constraints, exercises: PlanFixtures.unreviewed))
         #expect(found.contains(.tagsNotReviewed(1, "chest_press")))
     }
 

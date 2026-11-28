@@ -18,14 +18,15 @@ struct AlternativeFinderTests {
 
     @Test func candidatesShareMovementPatternAndPrimaryMuscle() {
         let ids = AlternativeFinder.candidates(for: exercise("chest_press"), role: .main, in: exercises, filter: demo).map(\.id)
-        #expect(Set(ids) == ["dumbbell_bench_press", "push_up"])
+        #expect(Set(ids) == ["dumbbell_bench_press", "push_up", "incline_push_up", "band_chest_press"])
         let pulls = AlternativeFinder.candidates(for: exercise("lat_pulldown"), role: .main, in: exercises, filter: demo).map(\.id)
         #expect(pulls == ["band_lat_pulldown"])
     }
 
     @Test func storedAlternativesCoverDumbbellOrBandThenBodyweight() {
-        #expect(AlternativeFinder.planAlternatives(for: exercise("chest_press"), role: .main, in: exercises, filter: demo) == ["dumbbell_bench_press", "push_up"])
-        #expect(AlternativeFinder.planAlternatives(for: exercise("leg_press"), role: .main, in: exercises, filter: demo) == ["bodyweight_squat"])
+        // Dumbbell before band, then bodyweight (a bench alone counts as bodyweight), then the next closest.
+        #expect(AlternativeFinder.planAlternatives(for: exercise("chest_press"), role: .main, in: exercises, filter: demo) == ["dumbbell_bench_press", "incline_push_up", "push_up"])
+        #expect(AlternativeFinder.planAlternatives(for: exercise("leg_press"), role: .main, in: exercises, filter: demo) == ["goblet_squat", "bodyweight_squat", "wall_sit"])
         // Vertical pull has no bodyweight version in the seed: none is invented (SPEC §8.9).
         #expect(AlternativeFinder.planAlternatives(for: exercise("lat_pulldown"), role: .main, in: exercises, filter: demo) == ["band_lat_pulldown"])
     }
@@ -42,7 +43,8 @@ struct AlternativeFinderTests {
         constraints.excludedExerciseIDs = ["push_up"]
         constraints.excludedEquipmentIDs = ["dumbbell"]
         let filter = ExerciseFilter(constraints: constraints, requireReviewed: false)
-        #expect(AlternativeFinder.candidates(for: exercise("chest_press"), role: .main, in: exercises, filter: filter).isEmpty)
+        let ids = Set(AlternativeFinder.candidates(for: exercise("chest_press"), role: .main, in: exercises, filter: filter).map(\.id))
+        #expect(ids == ["band_chest_press", "incline_push_up"])
     }
 
     @Test func excludedImpactRemovesRunningAndUnreviewedTags() {
@@ -66,7 +68,8 @@ struct AlternativeFinderTests {
 
     @Test func realModeOnlySuggestsReviewed() {
         let filter = ExerciseFilter(constraints: nil, requireReviewed: true)
-        #expect(AlternativeFinder.candidates(for: exercise("chest_press"), role: .main, in: exercises, filter: filter).isEmpty)
+        #expect(AlternativeFinder.candidates(for: exercise("chest_press"), role: .main, in: PlanFixtures.unreviewed, filter: filter).isEmpty)
+        #expect(!AlternativeFinder.candidates(for: exercise("chest_press"), role: .main, in: exercises, filter: filter).isEmpty)
     }
 
     @Test func suggestionsHereUseStoredFirstThenSearchEverything() {
@@ -75,10 +78,10 @@ struct AlternativeFinderTests {
             for: exercise("chest_press"), role: .main, stored: ["push_up", "dumbbell_bench_press"],
             in: exercises, filter: demo, equipment: dumbbells
         )
-        #expect(options.map(\.id) == ["push_up", "dumbbell_bench_press"])
+        #expect(options.map(\.id) == ["push_up", "dumbbell_bench_press", "incline_push_up"])
         // Nothing stored: the whole database is searched.
         let searched = AlternativeFinder.suggestions(for: exercise("leg_press"), role: .main, stored: [], in: exercises, filter: demo, equipment: dumbbells)
-        #expect(searched.map(\.id) == ["bodyweight_squat"])
+        #expect(searched.map(\.id) == ["bodyweight_squat", "goblet_squat", "wall_sit"])
     }
 
     @Test func bodyweightTemplateLeavesNoPullAlternative() {
@@ -191,7 +194,7 @@ struct LocationFlowTests {
     @Test func demoPlanStoresAlternativesForMainItemsOnly() throws {
         try DemoPlan.activate(in: context, now: monday9am, timeZone: taipei)
         let items = try monday().items
-        #expect(items.first { $0.exerciseID == "chest_press" }?.alternativeExerciseIDs == ["dumbbell_bench_press", "push_up"])
+        #expect(items.first { $0.exerciseID == "chest_press" }?.alternativeExerciseIDs == ["dumbbell_bench_press", "incline_push_up", "push_up"])
         #expect(items.first { $0.exerciseID == "lat_pulldown" }?.alternativeExerciseIDs == ["band_lat_pulldown"])
         #expect(items.filter { $0.role != .main }.allSatisfy { $0.alternativeExerciseIDs.isEmpty })
     }

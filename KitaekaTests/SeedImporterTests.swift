@@ -14,8 +14,8 @@ struct SeedImporterTests {
         let context = container.mainContext
         #expect(try SeedImporter.importIfNeeded(into: context))
         #expect(try count(Equipment.self, in: context) == 16)
-        #expect(try count(Exercise.self, in: context) == 21)
-        #expect(try context.fetch(FetchDescriptor<SeedState>()).map(\.version) == [5])
+        #expect(try count(Exercise.self, in: context) == 60)
+        #expect(try context.fetch(FetchDescriptor<SeedState>()).map(\.version) == [SeedImporter.loadBundled().version])
     }
 
     @Test func importingAgainDoesNotDuplicate() throws {
@@ -24,7 +24,7 @@ struct SeedImporterTests {
         try SeedImporter.importIfNeeded(into: context)
         #expect(try SeedImporter.importIfNeeded(into: context) == false)
         #expect(try count(Equipment.self, in: context) == 16)
-        #expect(try count(Exercise.self, in: context) == 21)
+        #expect(try count(Exercise.self, in: context) == 60)
         #expect(try count(SeedState.self, in: context) == 1)
     }
 
@@ -40,7 +40,7 @@ struct SeedImporterTests {
         let reopenedContainer = try Persistence.makeContainer(url: url)
         let reopened = reopenedContainer.mainContext
         #expect(try SeedImporter.importIfNeeded(into: reopened) == false)
-        #expect(try count(Exercise.self, in: reopened) == 21)
+        #expect(try count(Exercise.self, in: reopened) == 60)
         #expect(try count(Equipment.self, in: reopened) == 16)
     }
 
@@ -74,7 +74,7 @@ struct SeedImporterTests {
         #expect(lat.tagsReviewed)
         #expect(lat.restrictionTags == [.gripRequired])
         #expect(lat.videoURL == "https://example.com/checked")
-        #expect(try count(Exercise.self, in: context) == 21)
+        #expect(try count(Exercise.self, in: context) == 60)
         #expect(try context.fetch(FetchDescriptor<SeedState>()).map(\.version) == [seed.version])
     }
 
@@ -156,10 +156,12 @@ struct SeedContentTests {
         #expect(Set(strength.map(\.movementPattern)).isSuperset(of: [.core, .hinge, .squat, .horizontalPush, .verticalPush, .horizontalPull, .verticalPull]))
     }
 
-    @Test func demoSeedIsMarkedUnreviewedWithoutFabricatedLinks() {
+    /// Alvin accepts the drafts (SPEC §7, 2026-11-28); videos are never invented.
+    @Test func seedIsAcceptedWithoutFabricatedLinks() {
         for exercise in exercises {
-            #expect(exercise.reviewStatus == .unverified, "\(exercise.id)")
-            #expect(!exercise.tagsReviewed, "\(exercise.id)")
+            #expect(exercise.reviewStatus == .reviewed, "\(exercise.id)")
+            #expect(exercise.tagsReviewed, "\(exercise.id)")
+            #expect(exercise.sourceURL != nil && exercise.license != nil, "\(exercise.id)")
             #expect(exercise.videoURL == nil, "\(exercise.id)")
             #expect(!exercise.instructions.isEmpty, "\(exercise.id)")
         }

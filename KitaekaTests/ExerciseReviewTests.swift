@@ -88,6 +88,29 @@ struct UserEditedSeedTests {
         #expect(squat.license == "CC BY-SA 4.0")
     }
 
+    /// Exercises the user never touched take the seed's review state; ones they changed keep theirs.
+    @Test func untouchedExercisesFollowSeedReview() throws {
+        let container = try Persistence.makeContainer(inMemory: true)
+        let context = container.mainContext
+        var seed = try SeedImporter.loadBundled()
+        let accepted = seed
+        seed.exercises.items = PlanFixtures.unreviewed
+        seed.equipment.seedVersion -= 1
+        seed.exercises.seedVersion -= 1
+        try SeedImporter.importSeed(seed, into: context)
+
+        let exercises = Dictionary(uniqueKeysWithValues: try context.fetch(FetchDescriptor<Exercise>()).map { ($0.id, $0) })
+        exercises["push_up"]!.reviewStatus = .rejected
+        exercises["plank"]!.userEdited = true
+        try context.save()
+
+        try SeedImporter.importSeed(accepted, into: context)
+        #expect(exercises["chest_press"]!.reviewStatus == .reviewed)
+        #expect(exercises["chest_press"]!.tagsReviewed)
+        #expect(exercises["push_up"]!.reviewStatus == .rejected)
+        #expect(exercises["plank"]!.reviewStatus == .unverified)
+    }
+
     @Test func editedFlagTravelsInBackups() throws {
         let container = try Persistence.makeContainer(inMemory: true)
         let context = container.mainContext

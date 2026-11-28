@@ -29,9 +29,10 @@ enum AlternativeFinder {
     enum Kind: Int, Comparable, Sendable {
         case machine, portable, bodyweight
 
+        /// A bench alone counts as bodyweight: it is furniture, not a machine.
         static func of(_ exercise: ExerciseRecord) -> Kind {
-            if exercise.equipmentIDs.allSatisfy({ $0 == Equipment.bodyweightID }) { return .bodyweight }
             if exercise.equipmentIDs.contains(where: { ["dumbbell", "resistance_band"].contains($0) }) { return .portable }
+            if exercise.equipmentIDs.allSatisfy({ [Equipment.bodyweightID, "bench"].contains($0) }) { return .bodyweight }
             return .machine
         }
 
@@ -46,7 +47,8 @@ enum AlternativeFinder {
         exercise.equipmentIDs.filter { $0 != Equipment.bodyweightID && !equipment.contains($0) }
     }
 
-    /// Everything that can stand in for `original` in `role`, closest difficulty first.
+    /// Everything that can stand in for `original` in `role`: closest difficulty first, then dumbbells before bands
+    /// (closer to a machine's load), then by name.
     static func candidates(
         for original: ExerciseRecord,
         role: ExerciseRole,
@@ -58,7 +60,10 @@ enum AlternativeFinder {
             .sorted { lhs, rhs in
                 let left = abs(difficultyRank(lhs) - difficultyRank(original))
                 let right = abs(difficultyRank(rhs) - difficultyRank(original))
-                return left != right ? left < right : lhs.nameEn < rhs.nameEn
+                if left != right { return left < right }
+                let leftBand = lhs.equipmentIDs.contains("resistance_band")
+                if leftBand != rhs.equipmentIDs.contains("resistance_band") { return !leftBand }
+                return lhs.nameEn < rhs.nameEn
             }
     }
 

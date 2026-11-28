@@ -15,7 +15,7 @@
 | 4 | Today、訓練流程、組數紀錄、計時（mock） | 完成 |
 | 5 | 多地點、器材、備用替換 | 完成 |
 | 6 | 紀錄、月曆、匯出匯入 | 完成 |
-| 7 | OpenAI 金鑰、Keychain、連線測試 | 測試通過，待輸入 key 實測 |
+| 7 | OpenAI 金鑰、Keychain、連線測試 | 完成（2026-11-28 實機連線成功） |
 | 10（部分） | 動作圖片、動作庫與檢核頁 | 10 個動作有圖；缺圖見 `docs/missing-images.md` |
 
 ## 環境
@@ -63,8 +63,8 @@ docs/          UI 畫面稿與圖示原稿
 
 - `Resources/Seed/` 的 JSON 帶 `seedVersion`。App 每次啟動檢查：版本比已匯入的新才寫入，依 ID 更新，不會重複。
 - 升版時更新內建內容，但保留使用者設定：檢核狀態、已檢核的限制標籤、已確認的影片連結。
-- 目前是 21 筆**示範資料**，全部 `unverified`、`tagsReviewed: false`，不會進入正式 AI 課表。
-- 有氧 MET 照 SPEC §7.1 表格；重訓只用 §10 的整場 MET（02054＝3.5、徒手 02056＝3.0）。影片、圖片、來源、授權一律留空。
+- 目前 60 筆（重訓 46、有氧 6、伸展 8），內容是 Claude 撰寫的草稿；依 Alvin 決定（SPEC §7）預設為已檢核，有疑慮的動作在 App 內修改或標「不採用」。
+- 有氧 MET 照 SPEC §7.1 表格；重訓只用 §10 的整場 MET（02054＝3.5、徒手 02056＝3.0）；伸展用 2024 Compendium 02101（Stretching, mild）＝2.3。影片一律留空，不捏造連結。
 - 動作圖片來自 Wikimedia Commons（SPEC §7），放在 `Resources/ExerciseImages/`，出處記在 `exercises.json` 的 `images`，畫面上顯示作者、授權與來源連結。手動下載的原檔放 `docs/images-inbox/`（不進 Git）。
 - `TrainingPolicy.json` 是 SPEC §8.7 的暫定防呆上限，未經專業確認。
 - `mock_plan.json` 是示範週課表（通過本機驗證）。用它啟用的計畫標記 `isDemo`，畫面上顯示「示範資料」。

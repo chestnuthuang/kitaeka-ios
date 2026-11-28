@@ -183,10 +183,28 @@ struct ExerciseDetailScreen: View {
         return Section {
             Toggle(ExerciseReview.Check.basics.title, isOn: $confirmation.basics)
             Toggle(ExerciseReview.Check.text.title, isOn: $confirmation.text)
-            ForEach([ExerciseReview.Check.tags, .source, .video]) { check in
-                Label(check.title, systemImage: ExerciseReview.isSatisfied(check, record, confirmation: confirmation) ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(ExerciseReview.isSatisfied(check, record, confirmation: confirmation) ? Palette.primary : Palette.textSecondary)
+            // Each check can be completed here, without hunting for the matching section above.
+            Toggle(isOn: Binding(
+                get: { exercise.tagsReviewed },
+                set: { on in edit { exercise.tagsReviewed = on } }
+            )) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(ExerciseReview.Check.tags.title)
+                    Text(exercise.restrictionTags.isEmpty ? "目前沒有勾任何標籤；要改請到上方「限制標籤」" : "目前勾選：\(exercise.restrictionTags.map(\.title).joined(separator: "、"))；要改請到上方「限制標籤」")
+                        .textRole(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                }
             }
+            checkRow(.source, record)
+            if !ExerciseReview.isSatisfied(.source, record, confirmation: confirmation) {
+                Button("內容由我確認：填入「自行撰寫」「自有」") {
+                    edit {
+                        if (exercise.sourceURL ?? "").trimmingCharacters(in: .whitespaces).isEmpty { exercise.sourceURL = "自行撰寫" }
+                        if (exercise.license ?? "").trimmingCharacters(in: .whitespaces).isEmpty { exercise.license = "自有" }
+                    }
+                }
+            }
+            checkRow(.video, record)
             if exercise.reviewStatus == .reviewed {
                 LabeledContent("已檢核", value: exercise.reviewedAt?.formatted(date: .abbreviated, time: .omitted) ?? "")
                 Button("改回未檢核") { setStatus(.unverified) }
@@ -205,6 +223,12 @@ struct ExerciseDetailScreen: View {
         } footer: {
             Text("只有「已檢核」的動作會進入 AI 課表。這是自用的檢核，不等同專業安全認證。")
         }
+    }
+
+    private func checkRow(_ check: ExerciseReview.Check, _ record: ExerciseRecord) -> some View {
+        let satisfied = ExerciseReview.isSatisfied(check, record, confirmation: confirmation)
+        return Label(check.title, systemImage: satisfied ? "checkmark.circle.fill" : "circle")
+            .foregroundStyle(satisfied ? Palette.primary : Palette.textSecondary)
     }
 
     // MARK: Helpers

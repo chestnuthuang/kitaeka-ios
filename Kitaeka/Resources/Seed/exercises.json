@@ -1,5 +1,5 @@
 {
-  "seedVersion": 5,
+  "seedVersion": 7,
   "items": [
     {
       "id": "treadmill_walk",
@@ -21,7 +21,7 @@
         "cooldown"
       ],
       "restrictionTags": [],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "站上跑步機兩側踏板，夾好安全夾再啟動。",
         "從慢速開始，逐步調到目標速度。",
@@ -43,8 +43,8 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": null,
       "metSourceCode": null,
       "metByIntensity": {
@@ -61,8 +61,8 @@
           "sourceCode": "17358"
         }
       },
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "treadmill_run",
@@ -84,7 +84,7 @@
       "restrictionTags": [
         "impact"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "夾好安全夾，先快走暖身。",
         "逐步加速到可維持的跑速。",
@@ -98,8 +98,8 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": null,
       "metSourceCode": null,
       "metByIntensity": {
@@ -107,8 +107,8 @@
         "moderate": null,
         "vigorous": null
       },
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "stationary_bike",
@@ -130,7 +130,7 @@
         "cooldown"
       ],
       "restrictionTags": [],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "調整座墊高度：踩到最低點時膝蓋微彎。",
         "從低阻力開始踩。",
@@ -143,8 +143,8 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": null,
       "metSourceCode": null,
       "metByIntensity": {
@@ -161,8 +161,8 @@
           "sourceCode": "01224"
         }
       },
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "elliptical",
@@ -184,7 +184,7 @@
         "cooldown"
       ],
       "restrictionTags": [],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "雙腳踩穩踏板，雙手握把手。",
         "從低阻力開始，推拉把手帶動踏板。",
@@ -196,8 +196,8 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": null,
       "metSourceCode": null,
       "metByIntensity": {
@@ -211,8 +211,8 @@
           "sourceCode": "02049"
         }
       },
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "rowing",
@@ -238,7 +238,7 @@
       "restrictionTags": [
         "grip_required"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "坐好並綁緊腳帶，雙手握把手。",
         "先用腿蹬，再後仰身體，最後把把手拉到胸口下方。",
@@ -259,8 +259,8 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": null,
       "metSourceCode": null,
       "metByIntensity": {
@@ -274,8 +274,8 @@
           "sourceCode": "02070"
         }
       },
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "jog_in_place",
@@ -298,7 +298,7 @@
       "restrictionTags": [
         "impact"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "站立後雙腳輪流小跳步。",
         "自然擺臂，腳步輕落。",
@@ -311,8 +311,8 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": null,
       "metSourceCode": null,
       "metByIntensity": {
@@ -323,8 +323,8 @@
         },
         "vigorous": null
       },
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "lat_pulldown",
@@ -351,7 +351,7 @@
         "grip_required",
         "overhead"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "調整大腿護墊，坐好後雙手略寬於肩握住橫桿。",
         "挺胸，把橫桿往下拉到上胸附近。",
@@ -373,13 +373,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "band_lat_pulldown",
@@ -406,7 +406,7 @@
         "grip_required",
         "overhead"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "把彈力帶固定在高處（門框錨點等）。",
         "坐姿或跪姿，雙手握住彈力帶兩端舉高。",
@@ -418,13 +418,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "chest_press",
@@ -451,7 +451,7 @@
       "restrictionTags": [
         "shoulder_load"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "調整座椅，讓握把與胸口中段同高。",
         "背貼靠墊，往前推到手臂接近伸直。",
@@ -464,13 +464,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "dumbbell_bench_press",
@@ -500,7 +500,7 @@
         "prone_or_supine",
         "balance_required"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "坐在訓練椅上把啞鈴放在大腿，躺下時順勢帶到胸口兩側。",
         "往上推到手臂接近伸直。",
@@ -529,13 +529,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "push_up",
@@ -566,7 +566,7 @@
         "prone_or_supine",
         "shoulder_load"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "雙手略寬於肩撐地，身體從頭到腳成一直線。",
         "彎曲手肘把胸口降低接近地面。",
@@ -597,13 +597,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.0,
       "metSourceCode": "02056",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "leg_press",
@@ -630,7 +630,7 @@
       "restrictionTags": [
         "knee_load"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "坐好，雙腳與肩同寬踩在踏板中間。",
         "打開安全卡榫，彎膝讓踏板慢慢靠近。",
@@ -644,13 +644,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "bodyweight_squat",
@@ -678,7 +678,7 @@
         "knee_load",
         "deep_knee_flexion"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "雙腳與肩同寬站立，腳尖微朝外。",
         "臀部往後往下坐，膝蓋朝腳尖方向。",
@@ -700,13 +700,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.0,
       "metSourceCode": "02056",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "seated_row_machine",
@@ -733,7 +733,7 @@
       "restrictionTags": [
         "grip_required"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "調整胸墊，坐好握住握把。",
         "挺胸，手肘往後拉，肩胛骨往中間夾。",
@@ -762,13 +762,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "dumbbell_row",
@@ -796,7 +796,7 @@
       "restrictionTags": [
         "grip_required"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "同側手與膝撐在訓練椅上，另一手握啞鈴自然下垂。",
         "背部打平，手肘往後上方拉到腰側。",
@@ -808,13 +808,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "plank",
@@ -843,7 +843,7 @@
         "prone_or_supine",
         "shoulder_load"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "前臂撐地，手肘在肩膀正下方。",
         "雙腳往後伸直，用腳尖撐起身體。",
@@ -866,13 +866,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.0,
       "metSourceCode": "02056",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "dead_bug",
@@ -899,7 +899,7 @@
         "floor_required",
         "prone_or_supine"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "仰躺，雙手朝天花板伸直，膝蓋彎曲 90 度抬起。",
         "下背貼地，慢慢把一側手往頭後、對側腳往前伸直。",
@@ -912,13 +912,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.0,
       "metSourceCode": "02056",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "glute_bridge",
@@ -945,7 +945,7 @@
         "floor_required",
         "prone_or_supine"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "仰躺，膝蓋彎曲，雙腳踩地與髖同寬。",
         "夾緊臀部，把臀部往上推到肩膀、髖部、膝蓋成一直線。",
@@ -974,13 +974,13 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.0,
       "metSourceCode": "02056",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "dumbbell_romanian_deadlift",
@@ -1008,7 +1008,7 @@
         "spinal_loading",
         "grip_required"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "雙手各握一個啞鈴站直，膝蓋微彎。",
         "臀部往後推、上身前傾，啞鈴貼著大腿往下滑。",
@@ -1021,13 +1021,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "shoulder_press_machine",
@@ -1054,7 +1054,7 @@
         "overhead",
         "shoulder_load"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "調整座椅，讓握把約在肩膀高度。",
         "背貼靠墊，往上推到手臂接近伸直。",
@@ -1067,13 +1067,13 @@
       "images": [],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     },
     {
       "id": "dumbbell_shoulder_press",
@@ -1102,7 +1102,7 @@
         "shoulder_load",
         "grip_required"
       ],
-      "tagsReviewed": false,
+      "tagsReviewed": true,
       "instructions": [
         "坐在訓練椅上，雙手各握一個啞鈴舉到肩膀兩側。",
         "往上推到手臂接近伸直。",
@@ -1132,13 +1132,1748 @@
       ],
       "videoURL": null,
       "videoCheckedAt": null,
-      "sourceURL": null,
-      "license": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
       "metValue": 3.5,
       "metSourceCode": "02054",
       "metByIntensity": null,
-      "reviewStatus": "unverified",
-      "reviewedAt": null
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "leg_extension",
+      "nameZh": "腿伸展",
+      "nameEn": "Leg Extension",
+      "category": "strength",
+      "equipmentIDs": [
+        "leg_extension_machine"
+      ],
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "調整椅背，讓膝蓋對準機器轉軸，腳踝靠在滾筒後方。",
+        "雙手握住兩側把手，把小腿往上踢到膝蓋接近伸直。",
+        "停一下，再慢慢放回。"
+      ],
+      "cautions": [
+        "膝蓋不適時減輕重量或停止。",
+        "不要用甩的。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "seated_leg_curl",
+      "nameZh": "坐姿腿彎舉",
+      "nameEn": "Seated Leg Curl",
+      "category": "strength",
+      "equipmentIDs": [
+        "leg_curl_machine"
+      ],
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [
+        "calves"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [],
+      "tagsReviewed": true,
+      "instructions": [
+        "調整椅背與大腿壓墊，讓膝蓋對準機器轉軸。",
+        "小腿壓在滾筒上，往下往後彎到盡量彎曲。",
+        "有控制地放回。"
+      ],
+      "cautions": [
+        "大腿壓墊要固定好，臀部不要離開椅面。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "cable_row",
+      "nameZh": "滑輪坐姿划船",
+      "nameEn": "Seated Cable Row",
+      "category": "strength",
+      "equipmentIDs": [
+        "cable_machine"
+      ],
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "movementPattern": "horizontal_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "坐好，雙腳踩穩踏板，膝蓋微彎，握住握把。",
+        "挺胸，手肘往後拉到腹部兩側，肩胛骨往中間夾。",
+        "有控制地讓手臂伸直回去。"
+      ],
+      "cautions": [
+        "上身不要大幅前後擺動借力。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "cable_triceps_pushdown",
+      "nameZh": "滑輪三頭下壓",
+      "nameEn": "Triceps Pushdown",
+      "category": "strength",
+      "equipmentIDs": [
+        "cable_machine"
+      ],
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "滑輪調到高處，雙手握住握把，手肘貼在身體兩側。",
+        "只動前臂，往下壓到手臂伸直。",
+        "慢慢回到前臂與地面約平行。"
+      ],
+      "cautions": [
+        "手肘固定，不要往前跑。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "face_pull",
+      "nameZh": "臉拉",
+      "nameEn": "Face Pull",
+      "category": "strength",
+      "equipmentIDs": [
+        "cable_machine"
+      ],
+      "primaryMuscles": [
+        "shoulders",
+        "upper_back"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "horizontal_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required",
+        "shoulder_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "滑輪調到約臉的高度，雙手握住繩索。",
+        "往臉的方向拉，手肘往兩側外開，拉到繩索靠近額頭。",
+        "慢慢放回。"
+      ],
+      "cautions": [
+        "重量不用大，動作要穩。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "cable_chest_fly",
+      "nameZh": "滑輪夾胸",
+      "nameEn": "Cable Chest Fly",
+      "category": "strength",
+      "equipmentIDs": [
+        "cable_machine"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load",
+        "balance_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "滑輪調到肩膀高度，雙手各握一邊，往前跨一步站穩。",
+        "手肘微彎，雙手往身體前方合攏。",
+        "慢慢打開回到胸口有伸展感的位置。"
+      ],
+      "cautions": [
+        "打開時不要超過肩膀能承受的範圍。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "cable_biceps_curl",
+      "nameZh": "滑輪二頭彎舉",
+      "nameEn": "Cable Biceps Curl",
+      "category": "strength",
+      "equipmentIDs": [
+        "cable_machine"
+      ],
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [
+        "forearms"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "滑輪調到低處，掌心朝上握住握把。",
+        "手肘貼住身體，往上彎到前臂靠近上臂。",
+        "慢慢放下。"
+      ],
+      "cautions": [
+        "身體不要後仰借力。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "cable_woodchop",
+      "nameZh": "滑輪伐木",
+      "nameEn": "Cable Woodchop",
+      "category": "strength",
+      "equipmentIDs": [
+        "cable_machine"
+      ],
+      "primaryMuscles": [
+        "obliques"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "shoulders"
+      ],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "滑輪調到高處，側身站好，雙手握住握把。",
+        "手臂伸直，轉動上身把握把從高處斜拉到另一側膝蓋外側。",
+        "慢慢回到起始位置，做完一側換邊。"
+      ],
+      "cautions": [
+        "轉動來自軀幹與髖部，不要只用手拉。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "goblet_squat",
+      "nameZh": "高腳杯深蹲",
+      "nameEn": "Goblet Squat",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "abs"
+      ],
+      "movementPattern": "squat",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load",
+        "deep_knee_flexion",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手捧住一個啞鈴放在胸前，雙腳略寬於肩。",
+        "臀部往後往下坐，手肘在兩膝之間。",
+        "蹲到能維持背部挺直的深度後站起。"
+      ],
+      "cautions": [
+        "膝蓋朝腳尖方向，不要往內夾。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_lunge",
+      "nameZh": "啞鈴弓步",
+      "nameEn": "Dumbbell Lunge",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "lunge",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load",
+        "balance_required",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手各握一個啞鈴站直。",
+        "一腳往前跨一大步，兩膝彎到約 90 度。",
+        "前腳蹬回原位，換腳。"
+      ],
+      "cautions": [
+        "前膝不要往內倒。",
+        "站不穩時先不拿啞鈴。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_biceps_curl",
+      "nameZh": "啞鈴二頭彎舉",
+      "nameEn": "Dumbbell Biceps Curl",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "biceps"
+      ],
+      "secondaryMuscles": [
+        "forearms"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手各握一個啞鈴，掌心朝前，手臂自然下垂。",
+        "手肘貼住身體，往上彎起。",
+        "慢慢放下到手臂伸直。"
+      ],
+      "cautions": [
+        "身體不要晃動借力。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_lateral_raise",
+      "nameZh": "啞鈴側平舉",
+      "nameEn": "Dumbbell Lateral Raise",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手各握一個輕啞鈴，手臂在身體兩側。",
+        "手肘微彎，往兩側舉到約肩膀高度。",
+        "慢慢放下。"
+      ],
+      "cautions": [
+        "不要聳肩，重量從輕開始。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_reverse_fly",
+      "nameZh": "啞鈴俯身飛鳥",
+      "nameEn": "Dumbbell Reverse Fly",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "upper_back"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "spinal_loading",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手各握一個輕啞鈴，膝蓋微彎，上身前傾、背部打平。",
+        "手肘微彎，往兩側打開到約與身體一直線。",
+        "慢慢放回。"
+      ],
+      "cautions": [
+        "背部全程保持平直。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_overhead_triceps_extension",
+      "nameZh": "啞鈴過頭三頭伸展",
+      "nameEn": "Overhead Triceps Extension",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "overhead",
+        "shoulder_load",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手捧住一個啞鈴舉到頭上方。",
+        "手肘朝前固定，前臂往後彎讓啞鈴降到頭後。",
+        "伸直手肘把啞鈴推回上方。"
+      ],
+      "cautions": [
+        "手肘不要往外開太多，腰不要後仰。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_step_up",
+      "nameZh": "啞鈴登階",
+      "nameEn": "Dumbbell Step-up",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "lunge",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load",
+        "balance_required",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手各握一個啞鈴，面對訓練椅站好。",
+        "一腳整個踩上椅面，用這隻腳出力站上去。",
+        "慢慢踩回地面，做完一側換腳。"
+      ],
+      "cautions": [
+        "訓練椅要穩，先從低高度開始。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_chest_fly",
+      "nameZh": "啞鈴飛鳥",
+      "nameEn": "Dumbbell Chest Fly",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load",
+        "prone_or_supine",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "躺在訓練椅上，雙手各握一個啞鈴舉在胸口上方。",
+        "手肘微彎，往兩側慢慢打開到胸口有伸展感。",
+        "往上合攏回到起始位置。"
+      ],
+      "cautions": [
+        "不要打開到肩膀不舒服的位置。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_calf_raise",
+      "nameZh": "啞鈴提踵",
+      "nameEn": "Dumbbell Calf Raise",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "calves"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "balance_required",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手各握一個啞鈴站直。",
+        "踮起腳尖，把腳跟抬到最高。",
+        "停一下再慢慢放下。"
+      ],
+      "cautions": [
+        "站不穩時可一手扶牆。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "dumbbell_hip_thrust",
+      "nameZh": "啞鈴臀推",
+      "nameEn": "Dumbbell Hip Thrust",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "hinge",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "prone_or_supine",
+        "floor_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "上背靠在訓練椅邊緣坐在地上，啞鈴放在髖部，雙手扶穩。",
+        "雙腳踩地，夾臀把髖部往上推到身體與大腿成一直線。",
+        "慢慢放下。"
+      ],
+      "cautions": [
+        "用臀部出力，不要拱腰。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "band_row",
+      "nameZh": "彈力帶划船",
+      "nameEn": "Band Row",
+      "category": "strength",
+      "equipmentIDs": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "upper_back",
+        "lats"
+      ],
+      "secondaryMuscles": [
+        "biceps"
+      ],
+      "movementPattern": "horizontal_pull",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "把彈力帶固定在胸口高度，雙手握住兩端往後退到有張力。",
+        "挺胸，手肘往後拉，肩胛骨往中間夾。",
+        "慢慢放回。"
+      ],
+      "cautions": [
+        "使用前檢查彈力帶與錨點。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "band_chest_press",
+      "nameZh": "彈力帶胸推",
+      "nameEn": "Band Chest Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movementPattern": "horizontal_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "彈力帶繞過背後或固定在身後，雙手握住兩端放在胸口兩側。",
+        "往前推到手臂接近伸直。",
+        "慢慢收回。"
+      ],
+      "cautions": [
+        "使用前檢查彈力帶有無破損。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "band_overhead_press",
+      "nameZh": "彈力帶肩推",
+      "nameEn": "Band Overhead Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "movementPattern": "vertical_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "overhead",
+        "shoulder_load",
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙腳踩住彈力帶中段，雙手握住兩端舉到肩膀高度。",
+        "往上推到手臂接近伸直。",
+        "慢慢放回肩膀高度。"
+      ],
+      "cautions": [
+        "腰不要後仰。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "band_lateral_walk",
+      "nameZh": "彈力帶側走",
+      "nameEn": "Band Lateral Walk",
+      "category": "strength",
+      "equipmentIDs": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [],
+      "tagsReviewed": true,
+      "instructions": [
+        "把彈力帶套在膝蓋上方或腳踝，雙腳與髖同寬，微蹲。",
+        "一腳往側邊跨一步，另一腳跟上，保持彈力帶張力。",
+        "走完一個方向再往回走。"
+      ],
+      "cautions": [
+        "膝蓋不要往內夾。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "band_pull_apart",
+      "nameZh": "彈力帶拉開",
+      "nameEn": "Band Pull-apart",
+      "category": "strength",
+      "equipmentIDs": [
+        "resistance_band"
+      ],
+      "primaryMuscles": [
+        "upper_back"
+      ],
+      "secondaryMuscles": [
+        "shoulders"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "main"
+      ],
+      "restrictionTags": [
+        "grip_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手在胸前握住彈力帶，手臂伸直。",
+        "往兩側拉開到彈力帶碰到胸口。",
+        "慢慢收回。"
+      ],
+      "cautions": [
+        "不要聳肩。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "bodyweight_lunge",
+      "nameZh": "徒手弓步",
+      "nameEn": "Bodyweight Lunge",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "quadriceps",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "lunge",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load",
+        "balance_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "站直，一腳往前跨一大步。",
+        "兩膝彎到約 90 度，後膝接近地面。",
+        "前腳蹬回原位，換腳。"
+      ],
+      "cautions": [
+        "前膝不要往內倒。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "side_plank",
+      "nameZh": "側棒式",
+      "nameEn": "Side Plank",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "obliques"
+      ],
+      "secondaryMuscles": [
+        "abs",
+        "shoulders"
+      ],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "shoulder_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "側躺，手肘撐在肩膀正下方，雙腳疊好。",
+        "把髖部抬起，讓頭到腳成一直線。",
+        "維持到時間結束，再換邊。"
+      ],
+      "cautions": [
+        "太吃力時可改成膝蓋著地。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "bird_dog",
+      "nameZh": "鳥狗式",
+      "nameEn": "Bird Dog",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "lower_back",
+        "glutes"
+      ],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "wrist_load",
+        "balance_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "四足跪姿，手在肩膀下、膝在髖部下。",
+        "一側手往前、對側腳往後伸直，背部保持平。",
+        "收回後換另一組。"
+      ],
+      "cautions": [
+        "動作放慢，腰不要塌。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "mountain_climber",
+      "nameZh": "登山者",
+      "nameEn": "Mountain Climber",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "shoulders",
+        "quadriceps"
+      ],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "wrist_load",
+        "shoulder_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手撐地成伏地挺身姿勢。",
+        "左右腳輪流往胸口方向提膝。",
+        "依強度調整速度。"
+      ],
+      "cautions": [
+        "臀部不要翹太高。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "crunch",
+      "nameZh": "捲腹",
+      "nameEn": "Crunch",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "spinal_flexion",
+        "floor_required",
+        "prone_or_supine"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "仰躺，膝蓋彎曲雙腳踩地，雙手放胸前或耳側。",
+        "用腹部把肩膀捲離地面。",
+        "慢慢放回。"
+      ],
+      "cautions": [
+        "不要用手拉脖子。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "incline_push_up",
+      "nameZh": "上斜伏地挺身",
+      "nameEn": "Incline Push-up",
+      "category": "strength",
+      "equipmentIDs": [
+        "bench"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [
+        "triceps",
+        "shoulders"
+      ],
+      "movementPattern": "horizontal_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "wrist_load",
+        "shoulder_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "雙手撐在訓練椅邊緣，略寬於肩，身體成一直線。",
+        "彎曲手肘把胸口降到接近椅面。",
+        "推回起始位置。"
+      ],
+      "cautions": [
+        "訓練椅要穩，腰不要下塌。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "wall_sit",
+      "nameZh": "靠牆蹲",
+      "nameEn": "Wall Sit",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "glutes"
+      ],
+      "movementPattern": "squat",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "knee_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "背靠牆，雙腳往前站約一步。",
+        "沿著牆往下滑到大腿約與地面平行。",
+        "維持到時間結束。"
+      ],
+      "cautions": [
+        "膝蓋不適時蹲淺一點。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "bench_dip",
+      "nameZh": "椅上撐體",
+      "nameEn": "Bench Dip",
+      "category": "strength",
+      "equipmentIDs": [
+        "bench"
+      ],
+      "primaryMuscles": [
+        "triceps"
+      ],
+      "secondaryMuscles": [
+        "chest",
+        "shoulders"
+      ],
+      "movementPattern": "isolation",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "shoulder_load",
+        "wrist_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "背對訓練椅，雙手撐在椅邊，雙腳往前伸。",
+        "彎曲手肘讓身體往下，到上臂約與地面平行。",
+        "撐回起始位置。"
+      ],
+      "cautions": [
+        "肩膀前側不適時減少深度或停止。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "hamstring_stretch",
+      "nameZh": "大腿後側伸展",
+      "nameEn": "Hamstring Stretch",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": true,
+      "allowedRoles": [
+        "cooldown"
+      ],
+      "restrictionTags": [
+        "floor_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "坐在地上，一腳伸直，另一腳彎曲腳底貼大腿內側。",
+        "背部挺直，從髖部往伸直的那隻腳前傾。",
+        "停在有伸展感的位置，時間到換邊。"
+      ],
+      "cautions": [
+        "不要彈震，保持呼吸。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "quad_stretch",
+      "nameZh": "大腿前側伸展",
+      "nameEn": "Quad Stretch",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": true,
+      "allowedRoles": [
+        "cooldown"
+      ],
+      "restrictionTags": [
+        "balance_required",
+        "deep_knee_flexion"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "站直，一手扶牆。",
+        "另一手抓住同側腳踝，把腳跟拉向臀部。",
+        "停在有伸展感的位置，時間到換邊。"
+      ],
+      "cautions": [
+        "膝蓋不舒服時不要拉太緊。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "chest_stretch",
+      "nameZh": "胸部伸展",
+      "nameEn": "Chest Stretch",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "chest"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": true,
+      "allowedRoles": [
+        "cooldown"
+      ],
+      "restrictionTags": [
+        "shoulder_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "站在門框或牆邊，手臂彎曲約 90 度，前臂貼住門框。",
+        "身體慢慢往前轉，直到胸口有伸展感。",
+        "時間到換邊。"
+      ],
+      "cautions": [
+        "肩膀前側刺痛時停止。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "hip_flexor_stretch",
+      "nameZh": "髖屈肌伸展",
+      "nameEn": "Hip Flexor Stretch",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": true,
+      "allowedRoles": [
+        "cooldown"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "knee_load"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "單膝跪地，另一腳在前踩地。",
+        "夾臀，把髖部慢慢往前推，直到後腳大腿前側有伸展感。",
+        "時間到換邊。"
+      ],
+      "cautions": [
+        "膝蓋下方可墊毛巾。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "cat_cow",
+      "nameZh": "貓牛式",
+      "nameEn": "Cat-Cow",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup",
+        "cooldown"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "wrist_load",
+        "spinal_flexion"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "四足跪姿，手在肩膀下、膝在髖部下。",
+        "吸氣時抬頭、背部往下凹；吐氣時低頭、背部往上拱。",
+        "依呼吸節奏反覆。"
+      ],
+      "cautions": [
+        "動作放慢，在舒服範圍內做。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "arm_circles",
+      "nameZh": "手臂繞環",
+      "nameEn": "Arm Circles",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "warmup"
+      ],
+      "restrictionTags": [
+        "overhead"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "站直，雙手往兩側伸直。",
+        "從小圈開始往前繞，慢慢加大。",
+        "再往後繞。"
+      ],
+      "cautions": [
+        "肩膀不適時縮小範圍。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "leg_swings",
+      "nameZh": "擺腿",
+      "nameEn": "Leg Swings",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "hamstrings"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": true,
+      "allowedRoles": [
+        "warmup"
+      ],
+      "restrictionTags": [
+        "balance_required"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "一手扶牆，單腳站穩。",
+        "另一腳前後自然擺動，幅度慢慢加大。",
+        "時間到換腳。"
+      ],
+      "cautions": [
+        "不要用力甩到最高。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "child_pose",
+      "nameZh": "嬰兒式",
+      "nameEn": "Child's Pose",
+      "category": "mobility",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "lower_back"
+      ],
+      "secondaryMuscles": [],
+      "movementPattern": "mobility",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "cooldown"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "deep_knee_flexion"
+      ],
+      "tagsReviewed": true,
+      "instructions": [
+        "跪坐，雙膝略分開。",
+        "上身往前趴，雙手往前伸直，額頭貼地。",
+        "放鬆呼吸到時間結束。"
+      ],
+      "cautions": [
+        "膝蓋不舒服時在臀部下墊東西。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": "自行撰寫（Claude 草稿）",
+      "license": "自有",
+      "metValue": 2.3,
+      "metSourceCode": "02101",
+      "metByIntensity": null,
+      "reviewStatus": "reviewed",
+      "reviewedAt": "2026-11-28T00:00:00Z"
     }
   ]
 }
