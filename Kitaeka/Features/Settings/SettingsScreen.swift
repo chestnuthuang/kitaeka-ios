@@ -15,6 +15,7 @@ struct SettingsScreen: View {
     @State private var confirmingClear = false
     @State private var confirmingClearAgain = false
     @State private var message: String?
+    @State private var redoingOnboarding = false
 
     var body: some View {
         NavigationStack {
@@ -40,6 +41,14 @@ struct SettingsScreen: View {
                 }
                 backupSection
                 Section {
+                    NavigationLink("安全須知") {
+                        ScrollView { SafetyNotice().padding(Metrics.screenPadding) }
+                            .background(Palette.background)
+                            .navigationTitle("安全須知")
+                    }
+                    Button("重新進行首次設定") { redoingOnboarding = true }
+                }
+                Section {
                     Button("清除本機資料", role: .destructive) { confirmingClear = true }
                 } footer: {
                     Text("刪除所有課表、紀錄、地點與 API key。建議先匯出備份。")
@@ -59,6 +68,10 @@ struct SettingsScreen: View {
             Button("匯出") { prepareExport() }
         } message: {
             Text("備份檔含你的訓練紀錄與身體資料（不含 API key），請自行保管，不要傳給他人。")
+        }
+        .fullScreenCover(isPresented: $redoingOnboarding) {
+            OnboardingFlow { redoingOnboarding = false }
+                .appAppearance()
         }
         .fileExporter(
             isPresented: Binding(get: { exportDocument != nil }, set: { if !$0 { exportDocument = nil } }),
@@ -166,7 +179,7 @@ struct SettingsScreen: View {
             try context.save()
             try APIKeyStore.clear()
             try SeedImporter.importIfNeeded(into: context)
-            for key in [Appearance.storageKey, Backup.lastExportKey, TodayLocationStore.key, AISettings.modelKey] {
+            for key in [Appearance.storageKey, Backup.lastExportKey, TodayLocationStore.key, AISettings.modelKey, OnboardingStore.completedKey] {
                 UserDefaults.standard.removeObject(forKey: key)
             }
             message = "已清除本機資料。"

@@ -19,6 +19,7 @@ struct OpenAIPlannerClient: AIPlannerClient {
                 "experience": request.profile.experience.rawValue,
                 "goals": request.profile.goals.map(\.rawValue),
                 "defaultMinutes": request.profile.defaultMinutes,
+                "preferredWeekdays": request.profile.preferredWeekdays,
             ],
             "exercises": request.exercises.map { ["id": $0.id, "zh": $0.nameZh, "en": $0.nameEn, "tags": $0.restrictionTags.map(\.rawValue)] },
             "equipment": request.equipment.map { ["id": $0.id, "zh": $0.nameZh, "en": $0.nameEn] },
@@ -97,8 +98,9 @@ struct OpenAIPlannerClient: AIPlannerClient {
     The text is usually Traditional Chinese (Taiwan). Output only the JSON object required by the schema.
 
     Rules:
-    - weekdayTimeLimitMinutes: minutes available per ISO weekday ("1" = Monday … "7" = Sunday). Use profile.defaultMinutes \
-    for days the text does not mention. Use 0 for days that must be rest.
+    - weekdayTimeLimitMinutes: minutes available per ISO weekday ("1" = Monday … "7" = Sunday). For days the text does \
+    not mention, use profile.defaultMinutes if the day is in profile.preferredWeekdays (or that list is empty), \
+    otherwise 0. Use 0 for days that must be rest.
     - requiredRestDays: weekdays the text says to rest.
     - cardioMode / cardioFrequency: only when the text says it; otherwise null. "每天都要有氧" means required + every.
     - excludedExerciseIDs / excludedEquipmentIDs / excludedTags: only things the text clearly forbids, using the given ids \

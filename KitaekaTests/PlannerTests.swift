@@ -230,7 +230,7 @@ struct OpenAIPlannerClientTests {
         // No body data: the profile carries only experience, goals and default minutes.
         #expect(!input.contains("weightKg"))
         let sent = try #require(try JSONSerialization.jsonObject(with: Data(input.utf8)) as? [String: Any])
-        #expect(Set((sent["profile"] as? [String: Any])?.keys.map { $0 } ?? []) == ["experience", "goals", "defaultMinutes"])
+        #expect(Set((sent["profile"] as? [String: Any])?.keys.map { $0 } ?? []) == ["experience", "goals", "defaultMinutes", "preferredWeekdays"])
         #expect(usage.records.map(\.1) == [.parseConstraints])
     }
 

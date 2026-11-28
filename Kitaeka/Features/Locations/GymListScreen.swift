@@ -95,40 +95,7 @@ struct GymListScreen: View {
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(Palette.inputBorder, lineWidth: 1))
                 .accessibilityLabel("地點名稱")
 
-            Text("套用範本")
-                .textRole(.secondary)
-                .foregroundStyle(Palette.textSecondary)
-            FlowLayout(spacing: 10) {
-                ForEach(GymTemplate.allCases) { template in
-                    let ids = Set(template.equipmentIDs(allEquipment: equipment.map(\.id)))
-                    Chip(title: template.title, selected: ids == draftEquipment) {
-                        draftEquipment = ids
-                    }
-                }
-            }
-
-            VStack(spacing: 0) {
-                ForEach(sortedEquipment) { item in
-                    let isBodyweight = item.id == Equipment.bodyweightID
-                    Toggle(isOn: Binding(
-                        get: { isBodyweight || draftEquipment.contains(item.id) },
-                        set: { on in if on { draftEquipment.insert(item.id) } else { draftEquipment.remove(item.id) } }
-                    )) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(item.nameZh).textRole(.body).foregroundStyle(Palette.text)
-                            if isBodyweight {
-                                Text("永遠可用").textRole(.caption).foregroundStyle(Palette.textSecondary)
-                            }
-                        }
-                    }
-                    .toggleStyle(CheckboxToggleStyle())
-                    .disabled(isBodyweight)
-                    .frame(minHeight: Metrics.minTapSize)
-                    Divider().overlay(Palette.divider)
-                }
-            }
-            .padding(.horizontal, Metrics.cardPadding)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cornerRadius))
+            EquipmentPicker(equipment: equipment, selection: $draftEquipment)
 
             if gyms.count > 1 {
                 Button("刪除這個地點", role: .destructive) { confirmingDelete = true }
@@ -136,15 +103,6 @@ struct GymListScreen: View {
                     .foregroundStyle(Palette.danger)
                     .frame(minHeight: Metrics.minTapSize)
             }
-        }
-    }
-
-    /// Cardio machines first, then strength machines, cable, free weights, accessories and bodyweight.
-    private var sortedEquipment: [Equipment] {
-        equipment.sorted {
-            let left = EquipmentCategory.allCases.firstIndex(of: $0.category)!
-            let right = EquipmentCategory.allCases.firstIndex(of: $1.category)!
-            return left != right ? left < right : $0.nameZh < $1.nameZh
         }
     }
 
@@ -185,6 +143,59 @@ struct GymListScreen: View {
             errorMessage = nil
         } catch {
             errorMessage = "儲存失敗：\(error.localizedDescription)"
+        }
+    }
+}
+
+/// Template chips and the equipment checklist of a location (docs/ui/05); also the last onboarding step.
+struct EquipmentPicker: View {
+    let equipment: [Equipment]
+    @Binding var selection: Set<String>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("套用範本")
+                .textRole(.secondary)
+                .foregroundStyle(Palette.textSecondary)
+            FlowLayout(spacing: 10) {
+                ForEach(GymTemplate.allCases) { template in
+                    let ids = Set(template.equipmentIDs(allEquipment: equipment.map(\.id)))
+                    Chip(title: template.title, selected: ids == selection) {
+                        selection = ids
+                    }
+                }
+            }
+            VStack(spacing: 0) {
+                ForEach(sorted) { item in
+                    let isBodyweight = item.id == Equipment.bodyweightID
+                    Toggle(isOn: Binding(
+                        get: { isBodyweight || selection.contains(item.id) },
+                        set: { on in if on { selection.insert(item.id) } else { selection.remove(item.id) } }
+                    )) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item.nameZh).textRole(.body).foregroundStyle(Palette.text)
+                            if isBodyweight {
+                                Text("永遠可用").textRole(.caption).foregroundStyle(Palette.textSecondary)
+                            }
+                        }
+                    }
+                    .toggleStyle(CheckboxToggleStyle())
+                    .disabled(isBodyweight)
+                    .frame(minHeight: Metrics.minTapSize)
+                    Divider().overlay(Palette.divider)
+                }
+            }
+            .padding(.horizontal, Metrics.cardPadding)
+            .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cornerRadius))
+        }
+    }
+
+    /// Cardio machines first, then strength machines, cable, free weights, accessories and bodyweight.
+    private var sorted: [Equipment] {
+        equipment.sorted {
+            let left = EquipmentCategory.allCases.firstIndex(of: $0.category)!
+            let right = EquipmentCategory.allCases.firstIndex(of: $1.category)!
+            return left != right ? left < right : $0.nameZh < $1.nameZh
         }
     }
 }

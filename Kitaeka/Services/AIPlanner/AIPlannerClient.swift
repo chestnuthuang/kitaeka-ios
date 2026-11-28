@@ -4,6 +4,8 @@ import Foundation
 struct ProfileSummary: Codable, Hashable, Sendable {
     var experience: Experience
     var goals: [Goal]
+    /// Usual training days; days the text does not mention are rest unless listed here (empty means any day).
+    var preferredWeekdays: [ISOWeekday] = []
     /// Minutes for days the text does not mention.
     var defaultMinutes: Int
 }

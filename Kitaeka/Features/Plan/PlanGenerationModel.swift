@@ -87,7 +87,10 @@ final class PlanGenerationModel {
     }
 
     private var profileSummary: ProfileSummary {
-        ProfileSummary(experience: profile?.experience ?? .beginner, goals: profile?.goals ?? [], defaultMinutes: profile?.defaultMinutes ?? 30)
+        ProfileSummary(
+            experience: profile?.experience ?? .beginner, goals: profile?.goals ?? [],
+            preferredWeekdays: profile?.preferredWeekdays ?? [], defaultMinutes: profile?.defaultMinutes ?? 30
+        )
     }
 
     /// The health gate of SPEC §8.7: a stated concern needs restrictions from a professional.

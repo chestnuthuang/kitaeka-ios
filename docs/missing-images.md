@@ -83,3 +83,42 @@ SPEC §7。來源為 Wikimedia Commons（wger 的 API 受 robots.txt 限制無�
 | treadmill_run | 跑步機跑步 | 有候選（見上），還沒確認 |
 | jog_in_place | 原地慢跑 | 找不到 |
 | bodyweight_squat 的 Everkinetic 版 | Squats-1.png | 不採用：畫的是槓鈴深蹲 |
+
+## 第二批（步驟 10，新增的 39 筆動作）
+
+**2026-11-28 Alvin 決定先不下載，全部維持 placeholder。** 之後想補時照下表下載，或在健身房自己拍（SPEC §7 允許，記為自有素材）。
+
+候選圖由網路搜尋找到；Everkinetic 系列的作者與授權（CC BY-SA 3.0）在搜尋結果與第一批逐頁確認中一致。標「請確認授權」的三張不是 Everkinetic，下載時請看頁面下方「Licensing」寫的是不是 CC BY／CC BY-SA／Public domain，不是的話就不要存。
+
+下載方式同上：瀏覽器打開頁面 → 大圖右鍵另存（GIF 點「Original file」）→ 存到 `docs/images-inbox/`，檔名不改。
+
+| 動作 | 圖檔 | 配對 | 頁面 |
+|---|---|---|---|
+| 滑輪三頭下壓 | Triceps_pushdown_with_cable_1.svg | 確定（起始） | [開啟](https://commons.wikimedia.org/wiki/File:Triceps_pushdown_with_cable_1.svg) |
+| 滑輪三頭下壓 | Triceps_pushdown_with_cable_2.svg | 確定（結束） | [開啟](https://commons.wikimedia.org/wiki/File:Triceps_pushdown_with_cable_2.svg) |
+| 啞鈴側平舉 | Dumbbell-lateral-raises-1.png | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Dumbbell-lateral-raises-1.png) |
+| 啞鈴側平舉 | Dumbbell-lateral-raises-2.png | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Dumbbell-lateral-raises-2.png) |
+| 側棒式 | Side_plank_1.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Side_plank_1.svg) |
+| 側棒式 | Side_plank_2.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Side_plank_2.svg) |
+| 啞鈴二頭彎舉 | Biceps_curl_with_dumbbell_1.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Biceps_curl_with_dumbbell_1.svg) |
+| 啞鈴二頭彎舉 | Biceps_curl_with_dumbbell_2.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Biceps_curl_with_dumbbell_2.svg) |
+| 啞鈴飛鳥 | Dumbbell_flys_1.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Dumbbell_flys_1.svg) |
+| 啞鈴飛鳥 | Dumbbell_flys_2.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Dumbbell_flys_2.svg) |
+| 椅上撐體 | Bench_dips_1.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Bench_dips_1.svg) |
+| 椅上撐體 | Bench_dips_2.svg | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Bench_dips_2.svg) |
+| 啞鈴過頭三頭伸展 | Standing-overhead-triceps-extension-1.gif | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Standing-overhead-triceps-extension-1.gif) |
+| 啞鈴過頭三頭伸展 | Standing-overhead-triceps-extension-2.gif | 確定 | [開啟](https://commons.wikimedia.org/wiki/File:Standing-overhead-triceps-extension-2.gif) |
+| 鳥狗式 | Birddog_exercise.svg | 確定，**請確認授權** | [開啟](https://commons.wikimedia.org/wiki/File:Birddog_exercise.svg) |
+| 捲腹 | Crunch_exercise.svg | 確定，**請確認授權** | [開啟](https://commons.wikimedia.org/wiki/File:Crunch_exercise.svg) |
+| 大腿前側伸展 | Quad_stretch-CDC_strength_training_for_older_adults.gif | 確定，**請確認授權** | [開啟](https://commons.wikimedia.org/wiki/File:Quad_stretch-CDC_strength_training_for_older_adults.gif) |
+| 弓步（徒手、啞鈴） | Walking_lunges_1.svg | 待確認 | [開啟](https://commons.wikimedia.org/wiki/File:Walking_lunges_1.svg) |
+| 坐姿腿彎舉 | Lying_leg_curl_machine_1.svg | 待確認：圖是俯臥式 | [開啟](https://commons.wikimedia.org/wiki/File:Lying_leg_curl_machine_1.svg) |
+| 坐姿腿彎舉 | Lying_leg_curl_machine_2.svg | 待確認（同上） | [開啟](https://commons.wikimedia.org/wiki/File:Lying_leg_curl_machine_2.svg) |
+| 彈力帶拉開 | Back-flyes-with-resistance-bands-1.png | 待確認：彈力帶反向飛鳥 | [開啟](https://commons.wikimedia.org/wiki/File:Back-flyes-with-resistance-bands-1.png) |
+| 彈力帶拉開 | Back-flyes-with-resistance-bands-2.png | 待確認（同上） | [開啟](https://commons.wikimedia.org/wiki/File:Back-flyes-with-resistance-bands-2.png) |
+| 高腳杯深蹲 | Squats_using_dumbbells_1.svg | 待確認：啞鈴拿在兩側 | [開啟](https://commons.wikimedia.org/wiki/File:Squats_using_dumbbells_1.svg) |
+| 高腳杯深蹲 | Squats_using_dumbbells_2.svg | 待確認（同上） | [開啟](https://commons.wikimedia.org/wiki/File:Squats_using_dumbbells_2.svg) |
+
+不用下載：滑輪坐姿划船沿用第一批的 Seated_cable_rows_1/2.svg。
+
+第二批找不到合適示意圖（先用 placeholder）：腿伸展、臉拉、滑輪夾胸、滑輪二頭彎舉、滑輪伐木、啞鈴俯身飛鳥、啞鈴登階、啞鈴提踵、啞鈴臀推、彈力帶划船、彈力帶胸推、彈力帶肩推、彈力帶側走、登山者、上斜伏地挺身、靠牆蹲、大腿後側伸展、胸部伸展、髖屈肌伸展、貓牛式、手臂繞環、擺腿、嬰兒式（後三者只有授權不一的瑜伽照片）。

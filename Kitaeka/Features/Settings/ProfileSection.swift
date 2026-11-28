@@ -70,13 +70,13 @@ struct ProfileSection: View {
         try? context.save()
     }
 
-    static func number(_ text: String) -> Double? {
+    nonisolated static func number(_ text: String) -> Double? {
         let value = Double(text.replacingOccurrences(of: ",", with: ".").trimmingCharacters(in: .whitespaces))
         guard let value, value.isFinite, value > 0 else { return nil }
         return value
     }
 
-    static func format(_ value: Double) -> String {
+    nonisolated static func format(_ value: Double) -> String {
         value.rounded() == value ? String(Int(value)) : String(format: "%.1f", value)
     }
 }

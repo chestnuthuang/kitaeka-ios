@@ -1,8 +1,12 @@
+import SwiftData
 import SwiftUI
 
 /// Four tabs (SPEC §5). Settings opens from the gear on Today and Plan.
 struct RootView: View {
     @State private var showingSettings = false
+    @State private var showingOnboarding = false
+    @AppStorage(OnboardingStore.completedKey) private var onboardingCompleted = false
+    @Query private var profiles: [UserProfile]
 
     var body: some View {
         TabView {
@@ -30,6 +34,14 @@ struct RootView: View {
         .tint(Palette.primary)
         .sheet(isPresented: $showingSettings) {
             SettingsScreen()
+                .appAppearance()
+        }
+        // First launch only; existing data counts as already set up (SPEC §3).
+        .onAppear {
+            if !onboardingCompleted, profiles.isEmpty { showingOnboarding = true }
+        }
+        .fullScreenCover(isPresented: $showingOnboarding) {
+            OnboardingFlow { showingOnboarding = false }
                 .appAppearance()
         }
     }
