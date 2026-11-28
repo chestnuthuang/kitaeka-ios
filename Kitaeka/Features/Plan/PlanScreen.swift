@@ -14,7 +14,8 @@ struct PlanScreen: View {
     @State private var month = LocalDate(.now, in: .current).firstOfMonth
     @State private var selected = LocalDate(.now, in: .current)
     @State private var detailDay: WorkoutDay?
-    @State private var explainingGeneration = false
+    @State private var generating = false
+    @Environment(\.modelContext) private var context
 
     private var today: LocalDate { LocalDate(.now, in: .current) }
 
@@ -33,7 +34,7 @@ struct PlanScreen: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            PrimaryButton("生成／調整計畫") { explainingGeneration = true }
+            PrimaryButton("生成／調整計畫") { generating = true }
                 .padding(.horizontal, Metrics.screenPadding)
                 .padding(.vertical, 8)
                 .background(Palette.background)
@@ -45,10 +46,11 @@ struct PlanScreen: View {
             DayDetailSheet(day: day, session: session(for: day), exercises: exercisesByID)
                 .appAppearance()
         }
-        .alert("還不能生成", isPresented: $explainingGeneration) {
-            Button("好") {}
-        } message: {
-            Text("依你的目標與限制生成課表，要等接上 AI 之後才能使用。目前可以在「今日」使用示範課表。")
+        .sheet(isPresented: $generating) {
+            PlanGenerationSheet(model: PlanGenerationModel(context: context) { [context] in
+                try PlanGenerationModel.openAIClient(context: context)
+            })
+            .appAppearance()
         }
     }
 
@@ -146,20 +148,29 @@ struct PlanScreen: View {
         return "約 \(Int((Double(seconds) / 60).rounded())) 分"
     }
 
-    /// 「平日 30 分・週末 60 分・週三休」when weekdays and weekend each share one limit, otherwise per day.
-    static func limitsText(_ constraints: ConstraintsSnapshot) -> String {
+    /// 「平日 30 分・週末 60 分・週三休」when every weekday and weekend day trains, otherwise the training days
+    /// grouped by minutes, e.g.「週五、六、日 60 分・週一、二、三、四休」.
+    nonisolated static func limitsText(_ constraints: ConstraintsSnapshot) -> String {
         let names = ["一", "二", "三", "四", "五", "六", "日"]
         let limits = constraints.weekdayTimeLimits
         let rest = (1...7).filter { limits[$0 - 1] == 0 || constraints.requiredRestDays.contains($0) }
-        let weekday = Set((0..<5).map { limits[$0] }.filter { $0 > 0 })
-        let weekend = Set((5..<7).map { limits[$0] }.filter { $0 > 0 })
-        var parts: [String]
-        if weekday.count <= 1, weekend.count <= 1 {
-            parts = []
-            if let minutes = weekday.first { parts.append("平日 \(minutes) 分") }
-            if let minutes = weekend.first { parts.append("週末 \(minutes) 分") }
+        let training = (1...7).filter { !rest.contains($0) }
+        let weekday = Set((1...5).filter(training.contains).map { limits[$0 - 1] })
+        let weekend = Set((6...7).filter(training.contains).map { limits[$0 - 1] })
+        var parts: [String] = []
+        // The 平日／週末 shorthand only when it hides no rest day except at most one midweek.
+        if weekday.count == 1, weekend.count == 1, (1...5).filter(rest.contains).count <= 1, !(6...7).contains(where: rest.contains) {
+            parts = ["平日 \(weekday.first!) 分", "週末 \(weekend.first!) 分"]
         } else {
-            parts = (1...7).filter { !rest.contains($0) }.map { "\(names[$0 - 1]) \(limits[$0 - 1]) 分" }
+            var groups: [(minutes: Int, days: [Int])] = []
+            for day in training {
+                if let index = groups.firstIndex(where: { $0.minutes == limits[day - 1] }) {
+                    groups[index].days.append(day)
+                } else {
+                    groups.append((limits[day - 1], [day]))
+                }
+            }
+            parts = groups.map { "週" + $0.days.map { names[$0 - 1] }.joined(separator: "、") + " \($0.minutes) 分" }
         }
         if !rest.isEmpty {
             parts.append("週" + rest.map { names[$0 - 1] }.joined(separator: "、") + "休")

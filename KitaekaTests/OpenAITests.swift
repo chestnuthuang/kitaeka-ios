@@ -3,18 +3,35 @@ import SwiftData
 import Testing
 @testable import Kitaeka
 
-/// Answers requests from a handler instead of the network. AI tests always use this (SPEC §13.2).
-final class StubURLProtocol: URLProtocol, @unchecked Sendable {
-    nonisolated(unsafe) static var handler: ((URLRequest, Data) throws -> (Int, Data))?
-    nonisolated(unsafe) static var lastRequest: URLRequest?
-    nonisolated(unsafe) static var lastBody = Data()
+/// A fake network for one test: answers requests from `handler` and keeps what was sent. Each has its own
+/// session, routed by a header, so tests running in parallel never see each other's replies. AI tests always use
+/// this (SPEC §13.2).
+final class FakeNetwork: @unchecked Sendable {
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var registry: [String: FakeNetwork] = [:]
+    static let header = "X-Fake-Network"
 
-    static var session: URLSession {
+    let id = UUID().uuidString
+    var handler: ((URLRequest, Data) throws -> (Int, Data))?
+    var lastRequest: URLRequest?
+    var lastBody = Data()
+
+    let session: URLSession
+
+    init() {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [StubURLProtocol.self]
-        return URLSession(configuration: configuration)
+        configuration.httpAdditionalHeaders = [Self.header: id]
+        session = URLSession(configuration: configuration)
+        Self.lock.withLock { Self.registry[id] = self }
     }
 
+    static func find(_ id: String?) -> FakeNetwork? {
+        lock.withLock { id.flatMap { registry[$0] } }
+    }
+}
+
+final class StubURLProtocol: URLProtocol, @unchecked Sendable {
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
@@ -30,10 +47,14 @@ final class StubURLProtocol: URLProtocol, @unchecked Sendable {
             }
             stream.close()
         }
-        Self.lastRequest = request
-        Self.lastBody = body
+        guard let network = FakeNetwork.find(request.value(forHTTPHeaderField: FakeNetwork.header)), let handler = network.handler else {
+            client?.urlProtocol(self, didFailWithError: URLError(.unsupportedURL))
+            return
+        }
+        network.lastRequest = request
+        network.lastBody = body
         do {
-            let (status, data) = try Self.handler!(request, body)
+            let (status, data) = try handler(request, body)
             client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, cacheStoragePolicy: .notAllowed)
             client?.urlProtocol(self, didLoad: data)
             client?.urlProtocolDidFinishLoading(self)
@@ -49,14 +70,15 @@ final class StubURLProtocol: URLProtocol, @unchecked Sendable {
 @Suite(.serialized)
 struct OpenAIClientTests {
     private let key = "sk-test-ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-    private var client: OpenAIClient { OpenAIClient(apiKey: key, model: "gpt-5.6-luna", session: StubURLProtocol.session) }
+    private let network = FakeNetwork()
+    private var client: OpenAIClient { OpenAIClient(apiKey: key, model: "gpt-5.6-luna", session: network.session) }
 
     private func reply(status: String = "completed", output: String, usage: String = #"{"input_tokens": 20, "input_tokens_details": {"cached_tokens": 4}, "output_tokens": 3}"#, extra: String = "") -> Data {
         Data(#"{"status": "\#(status)", "model": "gpt-5.6-luna", "output": [{"type": "message", "content": [\#(output)]}], "usage": \#(usage)\#(extra)}"#.utf8)
     }
 
     private func stub(_ status: Int, _ data: Data) {
-        StubURLProtocol.handler = { _, _ in (status, data) }
+        network.handler = { _, _ in (status, data) }
     }
 
     @Test func requestUsesResponsesAPIWithStoreFalseAndSchema() async throws {
@@ -68,12 +90,12 @@ struct OpenAIClientTests {
         #expect(result.text == #"{"ok": true}"#)
         #expect(result.usage == TokenUsage(inputTokens: 20, cachedInputTokens: 4, outputTokens: 3))
 
-        let request = try #require(StubURLProtocol.lastRequest)
+        let request = try #require(network.lastRequest)
         #expect(request.url == OpenAIClient.endpoint)
         #expect(request.httpMethod == "POST")
         #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer \(key)")
         #expect(request.timeoutInterval == 60)
-        let body = try #require(try JSONSerialization.jsonObject(with: StubURLProtocol.lastBody) as? [String: Any])
+        let body = try #require(try JSONSerialization.jsonObject(with: network.lastBody) as? [String: Any])
         #expect(body["store"] as? Bool == false)
         #expect(body["model"] as? String == "gpt-5.6-luna")
         #expect(body["max_output_tokens"] as? Int == 100)
@@ -103,9 +125,9 @@ struct OpenAIClientTests {
     }
 
     @Test func networkFailures() async {
-        StubURLProtocol.handler = { _, _ in throw URLError(.notConnectedToInternet) }
+        network.handler = { _, _ in throw URLError(.notConnectedToInternet) }
         await #expect(throws: OpenAIError.offline) { try await client.respond(OpenAIRequest(instructions: "", input: "")) }
-        StubURLProtocol.handler = { _, _ in throw URLError(.timedOut) }
+        network.handler = { _, _ in throw URLError(.timedOut) }
         await #expect(throws: OpenAIError.timeout) { try await client.respond(OpenAIRequest(instructions: "", input: "")) }
     }
 
@@ -140,9 +162,9 @@ struct OpenAIClientTests {
     @Test func connectionTestRecordsUsageOnly() async throws {
         let container = try Persistence.makeContainer(inMemory: true)
         stub(200, reply(output: #"{"type": "output_text", "text": "OK"}"#))
-        let result = try await ConnectionTest.run(apiKey: key, model: "gpt-5.6-luna", context: container.mainContext, session: StubURLProtocol.session)
+        let result = try await ConnectionTest.run(apiKey: key, model: "gpt-5.6-luna", context: container.mainContext, session: network.session)
         #expect(result.text == "OK")
-        let body = try #require(try JSONSerialization.jsonObject(with: StubURLProtocol.lastBody) as? [String: Any])
+        let body = try #require(try JSONSerialization.jsonObject(with: network.lastBody) as? [String: Any])
         #expect(body["store"] as? Bool == false)
         let records = try container.mainContext.fetch(FetchDescriptor<AIUsageRecord>())
         #expect(records.count == 1)

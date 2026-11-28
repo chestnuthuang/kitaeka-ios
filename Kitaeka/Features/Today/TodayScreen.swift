@@ -19,6 +19,7 @@ struct TodayScreen: View {
     @State private var recordSession: WorkoutSession?
     @State private var errorMessage: String?
     @State private var choosingLocation = false
+    @State private var generating = false
     /// Mirrors `TodayLocationStore`, which SwiftUI does not observe.
     @State private var chosenLocation: TrainingLocation?
     @State private var pendingStart: PendingStart?
@@ -59,6 +60,12 @@ struct TodayScreen: View {
         .sheet(item: $recordSession) { session in
             SessionRecordView(session: session)
                 .appAppearance()
+        }
+        .sheet(isPresented: $generating) {
+            PlanGenerationSheet(model: PlanGenerationModel(context: context) { [context] in
+                try PlanGenerationModel.openAIClient(context: context)
+            })
+            .appAppearance()
         }
         .sheet(isPresented: $choosingLocation) {
             LocationPickerSheet(current: currentLocation) { chooseLocation($0) }
@@ -168,8 +175,9 @@ struct TodayScreen: View {
             EmptyStateView(
                 systemImage: "calendar.badge.plus",
                 title: "還沒有有效的課表",
-                message: "依你的條件生成課表的功能還沒接上。可以先用示範課表試走訓練流程。"
+                message: "寫下這個月的時間與限制，AI 會排出每週循環的課表。"
             )
+            PrimaryButton("生成課表") { generating = true }
             SecondaryButton("使用示範課表") { loadDemo() }
             Text("示範課表是內建的範例，不是依你的條件產生的建議。")
                 .textRole(.caption)

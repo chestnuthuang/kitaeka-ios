@@ -29,6 +29,7 @@ struct SettingsScreen: View {
                 } footer: {
                     Text("跟隨系統時，依 iPhone 的淺色／深色設定切換。")
                 }
+                ProfileSection()
                 OpenAISection()
                 Section {
                     NavigationLink {
