@@ -220,13 +220,14 @@ TabView 四頁：今日（`house`）、計畫（`calendar`）、動作（`dumbbe
 | Free Exercise DB | repo 標示 Unlicense；圖片權利範圍未確認清楚 | 交叉比對文字；**圖片先不匯入** |
 | wger | 程式為 AGPL；內容採 CC 授權，需逐筆確認 | 交叉比對；使用內容須標示出處與授權 |
 | 2024 Adult Compendium | 引用並記錄代碼 | MET 值 |
+| Wikimedia Commons | 逐檔授權（CC0、公有領域、CC BY、CC BY-SA）；需標示作者與授權 | 動作圖片（v0.14 起，wger API 受 robots.txt 限制無法取用） |
 | YouTube | 只放連結，不下載不轉載 | 教學影片 |
 
 ### 動作圖片
-- **圖片來源限 wger**（逐張授權）。Free Exercise DB 維護者表示不清楚圖片來源與權利，不匯入；OpenExerciseDB 只用文字資料。
+- **圖片來源限 wger 與 Wikimedia Commons**（逐張授權）。wger 的 robots.txt 禁止抓取 `/api/v2`，實際以 Wikimedia Commons 為主（2026-11-28 Alvin 決定）。只收 CC0、公有領域、CC BY、CC BY-SA；NC、ND 或作者不明不收。Free Exercise DB 維護者表示不清楚圖片來源與權利，不匯入；OpenExerciseDB 只用文字資料。
 - 開發時下載並打包進 App，執行時不連網抓圖。
 - 每張記錄：作者、授權名稱、授權網址、來源網址、是否修改過。授權不明或欄位缺漏就不收。動作詳情頁顯示出處。
-- 建資料時由本機 Claude Code 對選定的動作清單做比對，產出 `docs/missing-images.md`：動作 ID、名稱、缺圖原因（wger 無此動作／無圖／授權不明）。比對不確定的列為待確認，不自動配對。
+- 建資料時由本機 Claude Code 對選定的動作清單做比對，產出 `docs/missing-images.md`：動作 ID、名稱、缺圖原因（找不到／授權不符／待確認）。比對不確定的列為待確認，不自動配對。
 - **缺圖清單交給 Alvin 逐項決定：自己拍，或使用 placeholder。** 決定前一律 placeholder，不另找網路圖片。
 - 自己拍的照片在開發時加入 App 資源，記為自有素材；MVP 不做 App 內拍照上傳。
 - 尊重資料網站的使用條款與爬取限制。

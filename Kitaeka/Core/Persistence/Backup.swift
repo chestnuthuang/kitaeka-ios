@@ -7,6 +7,8 @@ struct BackupFile: Codable, Equatable, Sendable {
 
     struct Settings: Codable, Equatable, Sendable {
         var appearance: Appearance
+        /// Optional so files from before Phase 3 still read.
+        var openAIModel: String?
     }
 
     var formatVersion: Int
@@ -23,6 +25,16 @@ struct BackupFile: Codable, Equatable, Sendable {
     var days: [DayRecord]
     var sessions: [SessionRecord]
     var setLogs: [SetLogRecord]
+    /// Token counts only. Optional so files from before Phase 3 still read.
+    var aiUsage: [AIUsageData]?
+}
+
+struct AIUsageData: Codable, Equatable, Sendable {
+    var id: UUID
+    var createdAt: Date
+    var model: String
+    var purpose: AIUsageRecord.Purpose
+    var usage: TokenUsage
 }
 
 struct ProfileRecord: Codable, Equatable, Sendable {
@@ -144,13 +156,13 @@ enum Backup {
 
     // MARK: Export
 
-    static func make(from context: ModelContext, now: Date, appearance: Appearance) throws -> BackupFile {
+    static func make(from context: ModelContext, now: Date, appearance: Appearance, openAIModel: String? = nil) throws -> BackupFile {
         BackupFile(
             formatVersion: BackupFile.currentFormatVersion,
             exportedAt: now,
             appVersion: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?",
             seedVersion: try context.fetch(FetchDescriptor<SeedState>()).first?.version ?? 0,
-            settings: .init(appearance: appearance),
+            settings: .init(appearance: appearance, openAIModel: openAIModel),
             profile: try context.fetch(FetchDescriptor<UserProfile>()).first.map {
                 ProfileRecord(
                     id: $0.id, heightCm: $0.heightCm, weightKg: $0.weightKg, goals: $0.goals, experience: $0.experience,
@@ -195,6 +207,9 @@ enum Backup {
                     actualReps: $0.actualReps, actualWeightKg: $0.actualWeightKg, actualDurationSeconds: $0.actualDurationSeconds,
                     status: $0.status, completedAt: $0.completedAt
                 )
+            },
+            aiUsage: try context.fetch(FetchDescriptor<AIUsageRecord>()).sorted { ($0.createdAt, $0.id.uuidString) < ($1.createdAt, $1.id.uuidString) }.map {
+                AIUsageData(id: $0.id, createdAt: $0.createdAt, model: $0.model, purpose: $0.purpose, usage: $0.usage)
             }
         )
     }
@@ -261,6 +276,7 @@ enum Backup {
         try unique(file.days.map(\.id.uuidString), "課表日")
         try unique(file.sessions.map(\.id.uuidString), "訓練")
         try unique(file.setLogs.map(\.id.uuidString), "組數紀錄")
+        try unique((file.aiUsage ?? []).map(\.id.uuidString), "AI 用量")
         try unique(file.setLogs.map { "\($0.sessionID)/\($0.plannedItemID)/\($0.index)" }, "同一組的紀錄")
         try unique(file.sessions.compactMap(\.workoutDayID).map(\.uuidString), "同一天的訓練")
 
@@ -301,9 +317,9 @@ enum Backup {
 
     /// Replaces all data with the backup. The current data is written to `safetyCopyURL` first; if anything fails
     /// the context is rolled back and nothing changes.
-    static func replaceAll(with file: BackupFile, in context: ModelContext, now: Date, currentAppearance: Appearance) throws {
+    static func replaceAll(with file: BackupFile, in context: ModelContext, now: Date, currentAppearance: Appearance, currentModel: String? = nil) throws {
         try validate(file)
-        let current = try make(from: context, now: now, appearance: currentAppearance)
+        let current = try make(from: context, now: now, appearance: currentAppearance, openAIModel: currentModel)
         try encode(current).write(to: safetyCopyURL, options: .atomic)
 
         do {
@@ -328,6 +344,7 @@ enum Backup {
         try context.fetch(FetchDescriptor<Exercise>()).forEach(context.delete)
         try context.fetch(FetchDescriptor<Equipment>()).forEach(context.delete)
         try context.fetch(FetchDescriptor<SeedState>()).forEach(context.delete)
+        try context.fetch(FetchDescriptor<AIUsageRecord>()).forEach(context.delete)
     }
 
     private static func insert(_ file: BackupFile, into context: ModelContext) {
@@ -375,6 +392,9 @@ enum Backup {
             session.timerState = record.timerState
             session.segmentStartedAt = record.segmentStartedAt
             context.insert(session)
+        }
+        for usage in file.aiUsage ?? [] {
+            context.insert(AIUsageRecord(id: usage.id, createdAt: usage.createdAt, model: usage.model, purpose: usage.purpose, usage: usage.usage))
         }
         for log in file.setLogs {
             context.insert(SetLog(

@@ -7,3 +7,6 @@ DerivedData/
 Kitaeka_spec_v0.13.zip
 build/
 *.xcuserstate
+
+# 手動下載的原始圖片，處理後才進 Kitaeka/Resources
+docs/images-inbox/

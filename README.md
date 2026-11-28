@@ -14,7 +14,9 @@
 | 3 | 時間／熱量／驗證純函式與測試 | 完成 |
 | 4 | Today、訓練流程、組數紀錄、計時（mock） | 完成 |
 | 5 | 多地點、器材、備用替換 | 完成 |
-| 6 | 紀錄、月曆、匯出匯入 | 測試通過，待實機試匯出匯入 |
+| 6 | 紀錄、月曆、匯出匯入 | 完成 |
+| 7 | OpenAI 金鑰、Keychain、連線測試 | 測試通過，待輸入 key 實測 |
+| 10（部分） | 動作圖片、動作庫與檢核頁 | 10 個動作有圖；缺圖見 `docs/missing-images.md` |
 
 ## 環境
 
@@ -43,7 +45,8 @@ xcodebuild -project Kitaeka.xcodeproj -scheme Kitaeka -destination 'id=<裝置 U
 ```
 Kitaeka/
   App/         App 進入點、TabView
-  Core/        Models/（SwiftData 模型與固定詞彙）、Persistence/（ModelContainer、seed 匯入、備份匯出匯入）
+  Core/        Models/（SwiftData 模型與固定詞彙、AI 用量）、Persistence/（ModelContainer、seed 匯入、備份匯出匯入）
+               Security/（Keychain、API key）、Networking/（OpenAI Responses API）
                Settings/（外觀）、UI/（語意色、字級、共用元件）
   Features/    Today/ Workout/ Locations/ Plan/ Library/ Progress/ Settings/
   Services/    AIPlanner/（WeeklyTemplate、示範課表）、PlanValidator/（驗證、訓練量政策）
@@ -60,8 +63,9 @@ docs/          UI 畫面稿與圖示原稿
 
 - `Resources/Seed/` 的 JSON 帶 `seedVersion`。App 每次啟動檢查：版本比已匯入的新才寫入，依 ID 更新，不會重複。
 - 升版時更新內建內容，但保留使用者設定：檢核狀態、已檢核的限制標籤、已確認的影片連結。
-- 目前是 15 筆**示範資料**，全部 `unverified`、`tagsReviewed: false`，不會進入正式 AI 課表。
+- 目前是 21 筆**示範資料**，全部 `unverified`、`tagsReviewed: false`，不會進入正式 AI 課表。
 - 有氧 MET 照 SPEC §7.1 表格；重訓只用 §10 的整場 MET（02054＝3.5、徒手 02056＝3.0）。影片、圖片、來源、授權一律留空。
+- 動作圖片來自 Wikimedia Commons（SPEC §7），放在 `Resources/ExerciseImages/`，出處記在 `exercises.json` 的 `images`，畫面上顯示作者、授權與來源連結。手動下載的原檔放 `docs/images-inbox/`（不進 Git）。
 - `TrainingPolicy.json` 是 SPEC §8.7 的暫定防呆上限，未經專業確認。
 - `mock_plan.json` 是示範週課表（通過本機驗證）。用它啟用的計畫標記 `isDemo`，畫面上顯示「示範資料」。
 
@@ -78,11 +82,23 @@ docs/          UI 畫面稿與圖示原稿
 - 匯入只做整份取代：先驗證格式版本、欄位、ID 唯一與關聯；確認摘要後，先把目前資料存成 App 內 `Documents/匯入前的自動備份.json`，再一次寫入，失敗則完全不變。比 App 新的格式版本會被拒絕。
 - 清除本機資料需要確認兩次；清除後重新載入內建動作資料。
 
-## 下一階段（Phase 3，等確認後再接）
+## 動作檢核（SPEC §7 檢核門檻）
 
-- 步驟 7：OpenAI API key 輸入、遮蔽、刪除、連線測試、Keychain、model 設定（預設 `gpt-5.6-luna`）、token 用量；清除本機資料時一併刪 key。
+- 動作 Tab：搜尋（中英）、依類別、檢核狀態、器材、肌群篩選；點進詳情可檢核。
+- 五項全部通過才能標「已檢核」：基本資料正確、步驟與注意事項完整、限制標籤逐一判斷、來源與授權已記錄、影片（若有）看過且為 https。
+- 已檢核的動作被修改任何內容，會自動回到「未檢核」。改過的步驟、注意事項、來源、授權標記為使用者內容，內建資料升版時不覆蓋，並納入匯出。
+
+## OpenAI（SPEC §8.2）
+
+- 設定 → OpenAI：貼上 API key（存 Keychain、僅本機、遮蔽顯示）、model（預設 `gpt-5.6-luna`，可改）、測試連線、刪除金鑰、累計用量（金額為估算，以 OpenAI 帳單為準）。
+- App 直接呼叫 `POST https://api.openai.com/v1/responses`，不串流、`store: false`，逾時 60 秒；結構化輸出用 `text.format` JSON Schema（strict）。
+- `incomplete`、拒絕回應、`failed` 一律不當成結果。錯誤訊息裡 OpenAI 引用的部分金鑰會被遮蔽；程式不 log 金鑰或 prompt。
+- 用量只記 token 數，納入匯出；金鑰不納入。清除本機資料會一併刪除金鑰。
+
+## 下一階段
+
 - 步驟 8：解析本月限制 → 確認條件（含有氧）→ 生成週模板 → 本機驗證（修正一次）→ 預覽 → 啟用。需要先有一批已檢核的動作（暖身、收操、推、拉、下肢、核心、有氧）。
-- 尚未做、需要時再排：首次設定（Onboarding）與個人資料頁（填體重後才會有熱量估算）、動作庫搜尋與篩選、動作詳情頁。
+- 尚未做、需要時再排：首次設定（Onboarding）與個人資料頁（填體重後才會有熱量估算）。
 
 ## 資料與隱私
 

@@ -236,12 +236,7 @@ struct WorkoutScreen: View {
     // MARK: Reps
 
     @ViewBuilder private var repsContent: some View {
-        Text("示範圖（尚無授權圖片）")
-            .textRole(.secondary)
-            .foregroundStyle(Palette.textSecondary)
-            .frame(maxWidth: .infinity, minHeight: 120)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: Metrics.cornerRadius))
-            .accessibilityLabel("沒有示範圖")
+        ExerciseImagesView(images: exercise?.images ?? [])
         HStack(spacing: 10) {
             MetricCard(title: "組數", value: "\(item.sets)")
             MetricCard(title: item.isPerSide(exercise) ? "每側次數" : "次數", value: "\(item.reps ?? 0)")
@@ -279,6 +274,9 @@ struct WorkoutScreen: View {
 
     @ViewBuilder private var timedContent: some View {
         let duration = item.durationSeconds ?? 0
+        if let images = exercise?.images, !images.isEmpty {
+            ExerciseImagesView(images: images, height: 180)
+        }
         VStack(spacing: 8) {
             Text(currentTimedSet == nil ? "已完成" : "剩餘時間")
                 .textRole(.secondary)

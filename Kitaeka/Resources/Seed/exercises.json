@@ -1,5 +1,5 @@
 {
-  "seedVersion": 2,
+  "seedVersion": 5,
   "items": [
     {
       "id": "treadmill_walk",
@@ -31,7 +31,16 @@
       "cautions": [
         "頭暈或胸悶時立即按停止鍵。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "treadmill_walk-1.jpg",
+          "author": "Tyler Read",
+          "license": "CC BY 2.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Girl_walking_on_treadmill.jpg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -238,7 +247,16 @@
       "cautions": [
         "背部保持挺直，不要拱背拉。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "rowing-1.jpg",
+          "author": "Airman 1st Class Erin Currie",
+          "license": "Public domain",
+          "licenseURL": "https://creativecommons.org/publicdomain/mark/1.0/",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Rowing_Machines.jpg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -343,7 +361,16 @@
         "不要把橫桿拉到頸後。",
         "身體不要大幅後仰借力。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "lat_pulldown-1.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Wide_grip_lat_pull_down_2.svg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -482,7 +509,24 @@
       "cautions": [
         "重量以能控制為準，不要讓啞鈴在頭上方晃動。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "dumbbell_bench_press-1.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Bench_press_dumbbell_1.svg",
+          "modified": false
+        },
+        {
+          "file": "dumbbell_bench_press-2.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Bench_press_dumbbell_2.svg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -533,7 +577,24 @@
         "腰不要下塌。",
         "手腕不適時停止。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "push_up-1.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Push_ups_1.svg",
+          "modified": false
+        },
+        {
+          "file": "push_up-2.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Push_ups_2.svg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -627,7 +688,16 @@
         "膝蓋不要往內夾。",
         "膝蓋疼痛時減少深度或停止。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "bodyweight_squat-1.gif",
+          "author": "Zimmermanns",
+          "license": "CC BY 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Squats_01.gif",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -672,7 +742,24 @@
       "cautions": [
         "身體不要前後晃動借力。"
       ],
-      "images": [],
+      "images": [
+        {
+          "file": "seated_row_machine-1.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Seated_cable_rows_1.svg",
+          "modified": false
+        },
+        {
+          "file": "seated_row_machine-2.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Seated_cable_rows_2.svg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,
@@ -719,6 +806,330 @@
         "不要拱背或旋轉身體借力。"
       ],
       "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "plank",
+      "nameZh": "棒式",
+      "nameEn": "Plank",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "obliques",
+        "shoulders"
+      ],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "time",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "prone_or_supine",
+        "shoulder_load"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "前臂撐地，手肘在肩膀正下方。",
+        "雙腳往後伸直，用腳尖撐起身體。",
+        "收緊腹部與臀部，讓頭到腳跟成一直線。",
+        "維持姿勢到時間結束，自然呼吸。"
+      ],
+      "cautions": [
+        "腰不要下塌，臀部也不要翹太高。",
+        "不要憋氣。"
+      ],
+      "images": [
+        {
+          "file": "plank-1.png",
+          "author": "Pk0001",
+          "license": "CC BY-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Plank_exercise.svg",
+          "modified": false
+        }
+      ],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "dead_bug",
+      "nameZh": "死蟲式",
+      "nameEn": "Dead Bug",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "abs"
+      ],
+      "secondaryMuscles": [
+        "obliques"
+      ],
+      "movementPattern": "core",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": true,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "prone_or_supine"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "仰躺，雙手朝天花板伸直，膝蓋彎曲 90 度抬起。",
+        "下背貼地，慢慢把一側手往頭後、對側腳往前伸直。",
+        "回到起始位置後換另一側。"
+      ],
+      "cautions": [
+        "下背離開地面時就縮小動作範圍。",
+        "動作放慢，不要甩。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "glute_bridge",
+      "nameZh": "臀橋",
+      "nameEn": "Glute Bridge",
+      "category": "strength",
+      "equipmentIDs": [
+        "bodyweight"
+      ],
+      "primaryMuscles": [
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "hamstrings"
+      ],
+      "movementPattern": "hinge",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "floor_required",
+        "prone_or_supine"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "仰躺，膝蓋彎曲，雙腳踩地與髖同寬。",
+        "夾緊臀部，把臀部往上推到肩膀、髖部、膝蓋成一直線。",
+        "停一下再慢慢放下。"
+      ],
+      "cautions": [
+        "用臀部出力，不要用腰拱起來。"
+      ],
+      "images": [
+        {
+          "file": "glute_bridge-1.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Bridge-2.png",
+          "modified": false
+        },
+        {
+          "file": "glute_bridge-2.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Bridge-1.png",
+          "modified": false
+        }
+      ],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.0,
+      "metSourceCode": "02056",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "dumbbell_romanian_deadlift",
+      "nameZh": "啞鈴羅馬尼亞硬舉",
+      "nameEn": "Dumbbell Romanian Deadlift",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell"
+      ],
+      "primaryMuscles": [
+        "hamstrings",
+        "glutes"
+      ],
+      "secondaryMuscles": [
+        "lower_back"
+      ],
+      "movementPattern": "hinge",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "spinal_loading",
+        "grip_required"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "雙手各握一個啞鈴站直，膝蓋微彎。",
+        "臀部往後推、上身前傾，啞鈴貼著大腿往下滑。",
+        "感覺大腿後側拉緊時，夾臀站回。"
+      ],
+      "cautions": [
+        "背部全程保持平直，不要拱背。",
+        "重量從輕開始。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "shoulder_press_machine",
+      "nameZh": "肩推",
+      "nameEn": "Shoulder Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "shoulder_press_machine"
+      ],
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "movementPattern": "vertical_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "overhead",
+        "shoulder_load"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "調整座椅，讓握把約在肩膀高度。",
+        "背貼靠墊，往上推到手臂接近伸直。",
+        "有控制地放回到肩膀高度。"
+      ],
+      "cautions": [
+        "手肘不要完全鎖死。",
+        "肩膀不適時停止。"
+      ],
+      "images": [],
+      "videoURL": null,
+      "videoCheckedAt": null,
+      "sourceURL": null,
+      "license": null,
+      "metValue": 3.5,
+      "metSourceCode": "02054",
+      "metByIntensity": null,
+      "reviewStatus": "unverified",
+      "reviewedAt": null
+    },
+    {
+      "id": "dumbbell_shoulder_press",
+      "nameZh": "啞鈴肩推",
+      "nameEn": "Dumbbell Shoulder Press",
+      "category": "strength",
+      "equipmentIDs": [
+        "dumbbell",
+        "bench"
+      ],
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "triceps"
+      ],
+      "movementPattern": "vertical_push",
+      "difficulty": "beginner",
+      "trackingMode": "reps",
+      "isPerSide": false,
+      "allowedRoles": [
+        "main"
+      ],
+      "restrictionTags": [
+        "overhead",
+        "shoulder_load",
+        "grip_required"
+      ],
+      "tagsReviewed": false,
+      "instructions": [
+        "坐在訓練椅上，雙手各握一個啞鈴舉到肩膀兩側。",
+        "往上推到手臂接近伸直。",
+        "慢慢放回肩膀高度。"
+      ],
+      "cautions": [
+        "腰不要過度後仰。",
+        "重量以能控制為準。"
+      ],
+      "images": [
+        {
+          "file": "dumbbell_shoulder_press-1.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Dumbbell_shoulder_press_1.svg",
+          "modified": false
+        },
+        {
+          "file": "dumbbell_shoulder_press-2.png",
+          "author": "Everkinetic",
+          "license": "CC BY-SA 3.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+          "sourceURL": "https://commons.wikimedia.org/wiki/File:Dumbbell_shoulder_press_2.svg",
+          "modified": false
+        }
+      ],
       "videoURL": null,
       "videoCheckedAt": null,
       "sourceURL": null,

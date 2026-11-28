@@ -25,6 +25,7 @@ enum Persistence {
         WorkoutSession.self,
         SetLog.self,
         SeedState.self,
+        AIUsageRecord.self,
     ]
 
     /// `url` overrides the default store location, e.g. for tests that reopen the same store.

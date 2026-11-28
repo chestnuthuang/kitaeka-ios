@@ -60,6 +60,9 @@ struct ExerciseRecord: Codable, Hashable, Sendable {
     var metByIntensity: METByIntensity?
     var reviewStatus: ReviewStatus
     var reviewedAt: Date?
+    /// The user changed the steps, cautions, source or licence; a newer seed then leaves them alone. Optional so
+    /// the seed files and older backups need not carry it.
+    var userEdited: Bool?
 }
 
 @Model
@@ -92,6 +95,7 @@ final class Exercise {
     var metByIntensityData: Data?
     var reviewStatus: ReviewStatus
     var reviewedAt: Date?
+    var userEdited = false
 
     var images: [ExerciseImage] {
         get { StoredJSON.decode([ExerciseImage].self, from: imagesData) ?? [] }
@@ -130,10 +134,11 @@ final class Exercise {
         metByIntensityData = record.metByIntensity.map(StoredJSON.encode)
         reviewStatus = record.reviewStatus
         reviewedAt = record.reviewedAt
+        userEdited = record.userEdited ?? false
     }
 
     /// Refreshes bundled content from a newer seed while keeping what the user has set: review status, reviewed
-    /// restriction tags and the video they checked (SPEC §12: 升版時更新內建資料，不覆蓋使用者紀錄).
+    /// restriction tags, the video they checked and text they edited (SPEC §12: 升版時更新內建資料，不覆蓋使用者紀錄).
     func applySeedUpdate(_ record: ExerciseRecord) {
         nameZh = record.nameZh
         nameEn = record.nameEn
@@ -149,14 +154,16 @@ final class Exercise {
         if !tagsReviewed {
             restrictionTags = record.restrictionTags
         }
-        instructions = record.instructions
-        cautions = record.cautions
+        if !userEdited {
+            instructions = record.instructions
+            cautions = record.cautions
+            sourceURL = record.sourceURL
+            license = record.license
+        }
         images = record.images
         if videoCheckedAt == nil {
             videoURL = record.videoURL
         }
-        sourceURL = record.sourceURL
-        license = record.license
         metValue = record.metValue
         metSourceCode = record.metSourceCode
         metByIntensity = record.metByIntensity
@@ -170,7 +177,7 @@ final class Exercise {
             restrictionTags: restrictionTags, tagsReviewed: tagsReviewed, instructions: instructions,
             cautions: cautions, images: images, videoURL: videoURL, videoCheckedAt: videoCheckedAt,
             sourceURL: sourceURL, license: license, metValue: metValue, metSourceCode: metSourceCode,
-            metByIntensity: metByIntensity, reviewStatus: reviewStatus, reviewedAt: reviewedAt
+            metByIntensity: metByIntensity, reviewStatus: reviewStatus, reviewedAt: reviewedAt, userEdited: userEdited
         )
     }
 

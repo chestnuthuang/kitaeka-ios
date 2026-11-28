@@ -29,6 +29,7 @@ struct SettingsScreen: View {
                 } footer: {
                     Text("跟隨系統時，依 iPhone 的淺色／深色設定切換。")
                 }
+                OpenAISection()
                 Section {
                     NavigationLink {
                         GymListScreen()
@@ -40,7 +41,7 @@ struct SettingsScreen: View {
                 Section {
                     Button("清除本機資料", role: .destructive) { confirmingClear = true }
                 } footer: {
-                    Text("刪除所有課表、紀錄與地點。建議先匯出備份。")
+                    Text("刪除所有課表、紀錄、地點與 API key。建議先匯出備份。")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -83,7 +84,7 @@ struct SettingsScreen: View {
         .confirmationDialog("清除本機資料？", isPresented: $confirmingClear, titleVisibility: .visible) {
             Button("清除", role: .destructive) { confirmingClearAgain = true }
         } message: {
-            Text("會刪除所有課表、訓練紀錄、地點與設定。")
+            Text("會刪除所有課表、訓練紀錄、地點、設定與 OpenAI API key。")
         }
         .alert("確定要清除嗎？", isPresented: $confirmingClearAgain) {
             Button("清除", role: .destructive, action: clearAll)
@@ -117,7 +118,7 @@ struct SettingsScreen: View {
 
     private func prepareExport() {
         do {
-            exportDocument = JSONDocument(data: try Backup.encode(Backup.make(from: context, now: .now, appearance: appearance)))
+            exportDocument = JSONDocument(data: try Backup.encode(Backup.make(from: context, now: .now, appearance: appearance, openAIModel: AISettings.model)))
         } catch {
             message = "匯出失敗：\(error.localizedDescription)"
         }
@@ -144,8 +145,11 @@ struct SettingsScreen: View {
         guard let file = pendingImport else { return }
         pendingImport = nil
         do {
-            try Backup.replaceAll(with: file, in: context, now: .now, currentAppearance: appearance)
+            try Backup.replaceAll(with: file, in: context, now: .now, currentAppearance: appearance, currentModel: AISettings.model)
             appearance = file.settings.appearance
+            if let model = file.settings.openAIModel {
+                UserDefaults.standard.set(model, forKey: AISettings.modelKey)
+            }
             // A newer bundled seed updates exercise content without touching the imported records.
             try SeedImporter.importIfNeeded(into: context)
             message = "已匯入。"
@@ -154,13 +158,14 @@ struct SettingsScreen: View {
         }
     }
 
-    /// The API key joins this once the Keychain is in place (Phase 3).
+    /// Everything, including the Keychain key (SPEC §5.6).
     private func clearAll() {
         do {
             try Backup.deleteAll(in: context)
             try context.save()
+            try APIKeyStore.clear()
             try SeedImporter.importIfNeeded(into: context)
-            for key in [Appearance.storageKey, Backup.lastExportKey, TodayLocationStore.key] {
+            for key in [Appearance.storageKey, Backup.lastExportKey, TodayLocationStore.key, AISettings.modelKey] {
                 UserDefaults.standard.removeObject(forKey: key)
             }
             message = "已清除本機資料。"
