@@ -1,0 +1,5 @@
+// Signing settings shared by every configuration. The Apple team stays out of Git: put
+//   DEVELOPMENT_TEAM = <your team ID>
+// in Config/Signing.local.xcconfig (ignored by Git). Xcode → Settings → Accounts shows the team ID.
+DEVELOPMENT_TEAM =
+#include? "Signing.local.xcconfig"

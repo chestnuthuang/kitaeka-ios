@@ -10,3 +10,6 @@ build/
 
 # 手動下載的原始圖片，處理後才進 Kitaeka/Resources
 docs/images-inbox/
+
+# 本機簽章設定（Apple Team ID），不進 Git
+Config/Signing.local.xcconfig

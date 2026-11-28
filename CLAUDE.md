@@ -25,4 +25,4 @@
 
 ## 參考專案
 
-- yomika-ios：本機 `../yomika-ios`（GitHub `chestnuthuang/yomika-ios`）。Keychain 封裝、API key 設定畫面、OpenAI Responses 呼叫、用量統計可參考；行為以 SPEC.md 為準。
+- yomika-ios：本機與本專案同層的 `../yomika-ios`（GitHub `chestnuthuang/yomika-ios`）。Keychain 封裝、API key 設定畫面、OpenAI Responses 呼叫、用量統計可參考；行為以 SPEC.md 為準。

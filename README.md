@@ -26,7 +26,7 @@
 - Xcode 27.2，iOS 26.0 以上，Swift 6，僅 iPhone、僅直向。
 - 無第三方套件。
 - 測試機：iPhone 13（iOS 26.5）、iPhone 17（iOS 27.2.1）。不使用模擬器。
-- 簽章：免費 Personal Team `YOUR_TEAM_ID`，bundle id `com.alvin.kitaeka`。免費簽章 7 天到期，到期重新安裝即可，覆蓋安裝不會清掉資料。
+- 簽章：免費 Personal Team，bundle id `com.alvin.kitaeka`。Team ID 不進 Git：建立 `Config/Signing.local.xcconfig`，內容一行 `DEVELOPMENT_TEAM = <你的 Team ID>`（Xcode → Settings → Accounts 可查）。免費簽章 7 天到期，到期重新安裝即可，覆蓋安裝不會清掉資料。
 
 ## 建置與安裝
 
